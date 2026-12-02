@@ -1,0 +1,99 @@
+# ArabQu – Belajar Kosa Kata Al Quran
+
+Aplikasi web (PWA) untuk mengenal seluruh kata Al-Qur'an, dimulai dari kata yang paling sering muncul.
+Ada level bertingkat, kuis, kamus, lencana, sertifikat, dan motivasi Islami.
+
+Aplikasi ini **murni HTML + CSS + JavaScript biasa** (tanpa framework, tanpa proses build).
+Cukup buka lewat server web statis, misalnya Cloudflare Pages.
+
+## Menjalankan di komputer
+
+Browser tidak mengizinkan fitur offline (service worker) jika file dibuka langsung (`file://`).
+Jalankan server lokal sederhana dari folder ini:
+
+```bash
+python3 -m http.server 8000
+# lalu buka http://localhost:8000
+```
+
+## Struktur folder
+
+```
+arabqu-main/
+├── index.html          Kerangka halaman (HTML). Hanya struktur, tanpa logika.
+├── config.js           PENGATURAN EDISI: kode premium (hash) dan tautan beli. Sering diedit.
+├── manifest.json       Data aplikasi untuk dipasang di HP (nama, ikon, warna).
+├── sw.js               Service worker: membuat aplikasi bisa offline + popup pembaruan.
+├── css/
+│   └── style.css       Seluruh gaya tampilan, dibagi menjadi bagian bernomor (lihat daftar isi di atas file).
+├── js/                 Seluruh logika. Satu file = satu topik (lihat tabel di bawah).
+└── icon-*.png, favicon*  Ikon aplikasi.
+```
+
+### Peta file JavaScript
+
+Urutan di tabel = urutan pemuatan di `index.html`. **Jangan mengubah urutannya**,
+karena file di bawah memakai fungsi/variabel dari file di atasnya.
+
+| File | Isi |
+|---|---|
+| `settings.js` | Konstanta: batas level, nama level, jumlah pilihan jawaban |
+| `utils.js` | Alat kecil: `$`, ikon, `range`, `shuf`, format tanggal, pesan singkat |
+| `state.js` | Data yang sedang dipakai (`W`, `LV`, `S`) + **glosarium nama singkat** |
+| `speech.js` | Suara bacaan kata (text-to-speech) |
+| `theme.js` | Ganti tema terang / gelap / anak |
+| `hijri.js` | Hitung tanggal Hijriyah |
+| `navigation.js` | Menu, pindah tab, fungsi `show()` |
+| `mushaf.js` | Huruf mushaf Madinah (font QCF v4) |
+| `premium.js` | Edisi gratis vs premium (kode akses) |
+| `levels.js` | Level dan pelajaran |
+| `data.js` | Mengunduh dan menyimpan data kata |
+| `home.js` | Layar Beranda, daftar pelajaran, layar belajar |
+| `dictionary.js` | Layar Kamus |
+| `profile.js` | Layar Profil / pengaturan |
+| `motivation-data.js` | **Daftar ayat & hadits** motivasi (tambah kutipan di sini) |
+| `motivation.js` | Logika memilih motivasi sesuai waktu/level/keadaan |
+| `rewards.js` | Lencana, XP, konfeti, layar Hadiah |
+| `certificate.js` | Menggambar sertifikat (canvas) |
+| `quiz.js` | Kuis |
+| `main.js` | Titik masuk: `boot()` + pendaftaran service worker |
+
+## Cara membaca kode (untuk pemula)
+
+1. Mulai dari `js/state.js` – bagian atasnya menjelaskan arti nama singkat seperti `W`, `LV`, `S`.
+2. Baca `js/main.js` → fungsi `boot()` untuk memahami apa yang terjadi saat aplikasi dibuka.
+3. Setiap layar adalah satu fungsi yang membuat teks HTML lalu memanggil `show(html, judul, menu)`:
+   `home()`, `kamus()`, `hadiah()`, `profil()`, ...
+4. Tombol di HTML memakai `onclick="namaFungsi()"`. Karena itu fungsi-fungsi layar sengaja
+   dibuat global (tidak dibungkus module).
+5. Setiap fungsi/konstanta penting sudah diberi komentar `//` satu baris di atasnya.
+
+## Tugas yang sering dilakukan
+
+| Ingin... | Lakukan |
+|---|---|
+| Mengganti kode premium | Edit `config.js` (ikuti petunjuk di dalamnya) |
+| Mengganti tautan beli | Edit `buyUrl` di `config.js` |
+| Menambah ayat/hadits motivasi | Tambah satu baris di `MQ` pada `js/motivation-data.js` |
+| Mengubah warna tema | Edit variabel warna di bagian 1, 2, atau 15 pada `css/style.css` |
+| Mengubah batas level | Edit `LC` di `js/settings.js` |
+| Mengubah tampilan sertifikat | Edit `js/certificate.js` (komentar menjelaskan tiap bagian) |
+| Menambah lencana | Tambah satu objek di `BD` pada `js/rewards.js` |
+
+## Setiap kali rilis versi baru
+
+1. Naikkan angka versi cache di `sw.js` (`arabqu-v11` → `arabqu-v12`).
+   Tanpa ini, pengguna lama tidak melihat popup "Pembaruan tersedia".
+2. Jika menambah file JS/CSS baru: daftarkan di `index.html` **dan** di daftar `SHELL` pada `sw.js`.
+3. Unggah semua file ke hosting (mis. Cloudflare Pages).
+
+## Gaya penulisan kode
+
+- Format otomatis memakai [Prettier](https://prettier.io) (aturan ada di `.prettierrc`).
+  Jalankan: `npx prettier --write .`
+- Komentar memakai bahasa Indonesia.
+- Nama singkat lama (mis. `W`, `S`, `LV`) dipertahankan agar sesuai dengan data yang sudah
+  tersimpan di perangkat pengguna; artinya dijelaskan di glosarium `js/state.js`.
+- Data pengguna disimpan di `localStorage` dengan kunci `arabqu2` (progres), `arabqu-theme`
+  (tema), `arabqu-pro` (hash kode premium), dan `arabqu-kata-v1` (data kata).
+  **Jangan mengganti nama kunci ini**, atau progres pengguna lama akan hilang.

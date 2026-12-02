@@ -1,0 +1,1272 @@
+/**
+ * ArabQu - Gaya tampilan (CSS)
+ *
+ * Daftar isi:
+ * 1. VARIABEL WARNA: TEMA TERANG (BAWAAN)
+ * 2. TEMA GELAP
+ * 3. DASAR: reset, teks, tautan, fokus keyboard
+ * 4. KERANGKA APLIKASI: menu samping/bawah, header halaman
+ * 5. BERANDA: kartu sambutan, tombol, kartu statistik
+ * 6. LEVEL, BILAH KEMAJUAN, DAFTAR BARIS
+ * 7. KUIS: soal, pilihan jawaban, umpan balik, bintang
+ * 8. HURUF ARAB (font mushaf & cadangan)
+ * 9. FOOTER & PESAN SINGKAT (toast)
+ * 10. SPLASH SCREEN (layar pembuka)
+ * 11. PROFIL: pilihan tema, kotak premium
+ * 12. HADIAH: lencana
+ * 13. POPUP PEMBARUAN
+ * 14. OVERLAY SERTIFIKAT & KONFETI
+ * 15. TEMA ANAK-ANAK
+ * 16. RESPONSIF: tampilan layar kecil (HP)
+ * 17. AJAKAN PREMIUM & KOMPONEN KECIL
+ * 18. AKSESIBILITAS: kurangi animasi
+ * 19. KARTU MOTIVASI ISLAMI
+ *
+ * Tips: cari bagian dengan menekan Ctrl+F lalu ketik nomor/judul bagian.
+ * Urutan bagian PENTING: aturan yang di bawah menimpa aturan yang di atas.
+ */
+
+/* ============================================================
+   1. VARIABEL WARNA: TEMA TERANG (BAWAAN)
+   Semua warna dipakai lewat variabel (var(--nama)) agar tema mudah diganti.
+   ============================================================ */
+:root {
+  --bg1: #ebe6fa;
+  --bg2: #f7f3fc;
+  --paper: #fbf9f6;
+  --card: #fff;
+  --ink: #352b5e;
+  --mut: #625c8a;
+  --pri: #6f58cf;
+  --on: #fff;
+  --line: #e9e4f4;
+  --gold: #e2b043;
+  --ok: #2e9e5b;
+  --bad: #d25a5a;
+  --emc: #1b6e3e;
+  --c1: #e9e3f8;
+  --c2: #f9e0e0;
+  --c3: #fbf0d0;
+  --c4: #e0eafb;
+  --h1: #e6e0f8;
+  --h2: #d6ccf4;
+  --s1: #7863cf;
+  --s2: #6650c0;
+  --sf: #fff;
+  --son: #fff;
+  --sonf: #5f48bd;
+  --sb: transparent;
+  --sh: 0 6px 16px rgba(60, 40, 140, 0.2);
+  --bsh: rgba(111, 88, 207, 0.26);
+  --lk: #6350c0;
+  --lg1: #b9a8f3;
+  --lg2: #6f58cf;
+  --tile: #fff;
+  --fa: 'Amiri Quran', Amiri, 'Scheherazade New', 'Noto Naskh Arabic', serif;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* ============================================================
+   2. TEMA GELAP
+   Hanya menimpa variabel warna dari tema terang.
+   ============================================================ */
+:root[data-theme='dark'] {
+  --lk: #c0b4fa;
+  --bg1: #17132e;
+  --bg2: #1e1a3b;
+  --paper: #1f1b3f;
+  --card: #2a2552;
+  --ink: #e2def5;
+  --mut: #a9a4cb;
+  --pri: #a99bec;
+  --on: #1d1742;
+  --line: #373066;
+  --emc: #86e0ac;
+  --c1: #2e2766;
+  --c2: #46294a;
+  --c3: #43402a;
+  --c4: #24365e;
+  --h1: #3a317c;
+  --h2: #2e2766;
+  --s1: #312b68;
+  --s2: #221d4e;
+  --sf: #d8d2f3;
+  --son: #a99bec;
+  --sonf: #1d1742;
+  --sb: rgba(169, 155, 236, 0.2);
+  --sh: 0 6px 16px rgba(0, 0, 0, 0.35);
+  --bsh: rgba(0, 0, 0, 0.3);
+  --lg1: #ece6ff;
+  --lg2: #a99bec;
+  --tile: #2a2552;
+  color-scheme: dark;
+}
+
+/* ============================================================
+   3. DASAR: reset, teks, tautan, fokus keyboard
+   ============================================================ */
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(160deg, var(--bg1), var(--bg2)) fixed;
+  color: var(--ink);
+  font:
+    500 16px/1.55 'Plus Jakarta Sans',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+}
+button,
+input {
+  font-family: inherit;
+  color: inherit;
+}
+button,
+a,
+.nv {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+a:not(.btn) {
+  color: var(--lk);
+}
+a.btn {
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid var(--pri);
+  outline-offset: 2px;
+}
+svg.i {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+/* ============================================================
+   4. KERANGKA APLIKASI: menu samping/bawah, header halaman
+   ============================================================ */
+.app {
+  display: grid;
+  grid-template-columns: 238px minmax(0, 1fr);
+  gap: 18px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 18px;
+}
+.side {
+  background: linear-gradient(180deg, var(--s1), var(--s2));
+  color: var(--sf);
+  border: 1px solid var(--sb);
+  border-radius: 28px;
+  padding: 26px 16px;
+  position: sticky;
+  top: 18px;
+  height: calc(100vh - 36px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.brand {
+  font-weight: 800;
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+.av {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 4px solid rgba(255, 255, 255, 0.6);
+  display: grid;
+  place-items: center;
+  background: var(--tile);
+}
+.av svg {
+  width: 54px;
+  height: 54px;
+}
+svg.lg {
+  display: block;
+}
+.gr {
+  font-weight: 800;
+  text-align: center;
+  margin: 12px 0 18px;
+  font-size: 15px;
+}
+#nav {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.nv {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  color: var(--sf);
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.nv.on {
+  background: var(--son);
+  color: var(--sonf);
+  box-shadow: var(--sh);
+}
+.main {
+  background: var(--paper);
+  border-radius: 28px;
+  padding: 28px 30px;
+  min-width: 0;
+}
+.hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+h1 {
+  font-size: 32px;
+  line-height: 1.1;
+  margin: 0;
+  font-weight: 800;
+}
+.dt {
+  font-size: 13px;
+  color: var(--mut);
+  margin-top: 4px;
+}
+.dt b {
+  color: var(--pri);
+  margin-right: 10px;
+}
+.tools {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.srch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--card);
+  border-radius: 30px;
+  padding: 0 16px;
+  height: 46px;
+  box-shadow: 0 4px 14px rgba(80, 60, 160, 0.1);
+  width: min(320px, 50vw);
+}
+.srch {
+  min-width: 0;
+}
+.srch:focus-within {
+  outline: 3px solid var(--pri);
+}
+.srch input {
+  border: 0;
+  background: none;
+  outline: 0;
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+}
+.ib {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--pri);
+  color: var(--on);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex: none;
+}
+
+/* ============================================================
+   5. BERANDA: kartu sambutan, tombol, kartu statistik
+   ============================================================ */
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 20px;
+  align-items: center;
+  background: linear-gradient(120deg, var(--h1), var(--h2));
+  border-radius: 24px;
+  padding: 26px 30px;
+  margin: 22px 0 16px;
+}
+.hero h2 {
+  font-size: 27px;
+  line-height: 1.2;
+  margin: 0 0 8px;
+  font-weight: 800;
+}
+.hero p {
+  margin: 0 0 16px;
+}
+.win {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 16px;
+  text-align: center;
+  box-shadow: 0 10px 24px rgba(60, 40, 140, 0.18);
+}
+.pill {
+  display: inline-block;
+  background: var(--pri);
+  color: var(--on);
+  border-radius: 20px;
+  padding: 3px 12px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.win .ar {
+  font-size: 52px;
+}
+.btn {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 26px;
+  border: 0;
+  border-radius: 30px;
+  background: var(--pri);
+  color: var(--on);
+  font-weight: 800;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 8px 18px var(--bsh);
+}
+.btn.b {
+  display: flex;
+  width: 100%;
+  margin: 12px 0;
+}
+.ghost {
+  background: none;
+  color: var(--pri);
+  border: 2px solid var(--pri);
+  box-shadow: none;
+}
+.nm {
+  display: flex;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+.nm input {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  border-radius: 30px;
+  border: 2px solid var(--line);
+  background: var(--card);
+  padding: 0 16px;
+}
+.nm .btn {
+  padding: 0 22px;
+}
+.st {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.sc {
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 6px 16px rgba(80, 60, 160, 0.1);
+}
+.sc .t {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.sc .ic {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+.sc .ln {
+  width: 64px;
+  height: 2px;
+  border-radius: 2px;
+}
+.sc small {
+  display: block;
+  font-weight: 700;
+}
+.sc b {
+  font-size: 30px;
+  line-height: 1.2;
+  display: block;
+}
+.sc em {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--emc);
+}
+.eb {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--pri);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 28px 0 4px;
+}
+.sh {
+  font-size: 26px;
+  font-weight: 800;
+  margin: 0 0 14px;
+  line-height: 1.2;
+}
+
+/* ============================================================
+   6. LEVEL, BILAH KEMAJUAN, DAFTAR BARIS
+   ============================================================ */
+.lvs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.lv {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 14px;
+  cursor: pointer;
+  font-size: 15px;
+}
+.lv .g {
+  flex: 1;
+  min-width: 0;
+}
+.lv small,
+.mut,
+small {
+  color: var(--mut);
+}
+.lv small {
+  display: block;
+}
+.lock {
+  opacity: 0.55;
+}
+.bd {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--c1);
+  color: var(--pri);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 18px;
+  flex: none;
+}
+.bar {
+  height: 10px;
+  background: var(--line);
+  border-radius: 9px;
+  overflow: hidden;
+  flex: 1;
+  margin-top: 6px;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+  transition: width 0.3s;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.row .mean {
+  flex: 1;
+  font-weight: 700;
+  min-width: 0;
+}
+.row .ar {
+  min-width: 96px;
+  text-align: center;
+}
+.spk,
+.back,
+.x {
+  background: none;
+  border: 0;
+  font-size: 20px;
+  cursor: pointer;
+}
+.back {
+  font-size: 15px;
+  color: var(--pri);
+  padding: 6px 0;
+  font-weight: 700;
+}
+
+/* ============================================================
+   7. KUIS: soal, pilihan jawaban, umpan balik, bintang
+   ============================================================ */
+.top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+.top .bar {
+  margin: 0;
+}
+.q {
+  text-align: center;
+  padding: 16px 0;
+}
+.opt {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  padding: 14px;
+  border-radius: 16px;
+  border: 2px solid var(--line);
+  background: var(--card);
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.opt.ok {
+  border-color: var(--ok);
+  background: rgba(46, 158, 91, 0.2);
+}
+.opt.bad {
+  border-color: var(--bad);
+  background: rgba(214, 69, 69, 0.18);
+}
+.fb {
+  border-radius: 16px;
+  padding: 12px;
+  margin-top: 10px;
+}
+.fb.good {
+  background: rgba(46, 158, 91, 0.2);
+}
+.fb.no {
+  background: rgba(214, 69, 69, 0.16);
+}
+.stars {
+  font-size: 48px;
+  color: var(--gold);
+  text-align: center;
+  margin-top: 20px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.chip {
+  border: 2px solid var(--line);
+  background: var(--card);
+  border-radius: 14px;
+  padding: 6px 0;
+  text-align: center;
+  cursor: pointer;
+  line-height: 1.3;
+}
+.chip small {
+  color: var(--gold);
+}
+.ar,
+
+/* ============================================================
+   8. HURUF ARAB (font mushaf & cadangan)
+   ============================================================ */
+.aw {
+  color: var(--ink);
+} /* semua teks Arab satu warna: mengikuti warna teks tema (selalu kontras dgn latarnya) */
+.ar {
+  font-family: var(--fa);
+  direction: rtl;
+  unicode-bidi: isolate;
+  line-height: 1.7;
+}
+.opt.ar {
+  font-size: 46px;
+  line-height: 1.7;
+  padding: 8px 14px;
+}
+.mid {
+  font-size: 30px;
+}
+
+/* ============================================================
+   9. FOOTER & PESAN SINGKAT (toast)
+   ============================================================ */
+footer {
+  margin: 34px 0 4px;
+  text-align: center;
+  color: var(--mut);
+  font-size: 14px;
+}
+footer .heart {
+  color: #e11d48;
+}
+footer a {
+  color: var(--pri);
+  text-decoration: none;
+}
+.soc {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  margin-top: 10px;
+}
+.soc a {
+  color: var(--mut);
+  display: inline-flex;
+  padding: 6px;
+}
+.soc svg {
+  width: 22px;
+  height: 22px;
+}
+.tt {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+  background: #241a4d;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-size: 14px;
+  z-index: 45;
+  pointer-events: none;
+}
+
+/* ============================================================
+   10. SPLASH SCREEN (layar pembuka)
+   ============================================================ */
+#sp {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: linear-gradient(160deg, var(--s1), var(--s2));
+  color: var(--sf);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+#sp.off {
+  opacity: 0;
+}
+.spl {
+  width: 112px;
+  height: 112px;
+  border-radius: 30px;
+  background: var(--tile);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  margin-bottom: 6px;
+}
+.spl svg {
+  width: 76px;
+  height: 76px;
+}
+#sp small {
+  opacity: 1;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+#sp b,
+#sp small {
+  color: inherit;
+}
+:root[data-theme='light'] #sp {
+  background: linear-gradient(160deg, #5a44b6, #3f2d8f);
+  color: #fff;
+}
+:root[data-theme='dark'] #sp {
+  color: #f1edff;
+}
+[data-theme='anak'] #sp {
+  color: #4a2a10;
+}
+
+/* --- Mushaf Madinah (QCF v4), suara, hadiah --- */
+.nv svg.i {
+  width: 23px;
+  height: 23px;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nv.on {
+  border-radius: 24px;
+}
+.aw[data-r] {
+  transition: opacity 0.15s;
+}
+.aw[data-r]:not(.rdy) {
+  opacity: 0;
+  animation: awshow 0s 3s forwards;
+}
+@keyframes awshow {
+  to {
+    opacity: 1;
+  }
+} /* cadangan: tampil sendiri setelah 3 dtk */
+.aw.mq {
+  font-variant-ligatures: none;
+  font-feature-settings: normal;
+}
+html.nosnd .spk {
+  display: none !important;
+}
+
+/* ============================================================
+   11. PROFIL: pilihan tema, kotak premium
+   ============================================================ */
+.thm {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0 0 8px;
+}
+.thm .btn {
+  padding: 12px 6px;
+  font-size: 14px;
+}
+.pw {
+  background: linear-gradient(120deg, var(--h1), var(--h2));
+  border-radius: 24px;
+  padding: 22px;
+  margin: 22px 0 8px;
+  text-align: center;
+}
+.pw .nm {
+  margin: 0;
+}
+.pw .btn.b {
+  margin: 10px 0;
+}
+.pw .mut {
+  color: var(--ink);
+  opacity: 0.8;
+}
+
+/* ============================================================
+   12. HADIAH: lencana
+   ============================================================ */
+.bg {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 12px;
+}
+.bgi {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 14px 10px;
+  text-align: center;
+}
+.bgi .e {
+  font-size: 38px;
+  line-height: 1.3;
+}
+.bgi b {
+  display: block;
+  font-size: 14px;
+}
+.bgi small {
+  display: block;
+  font-size: 12px;
+}
+.bgi.off {
+  opacity: 0.5;
+  filter: grayscale(1);
+}
+
+/* ============================================================
+   13. POPUP PEMBARUAN
+   ============================================================ */
+.upd {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(20, 10, 50, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: updf 0.25s ease;
+}
+.upd .win {
+  width: min(92vw, 380px);
+  padding: 24px 22px 20px;
+}
+.upd .ue {
+  font-size: 46px;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.upd h3 {
+  font-size: 20px;
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+.upd p {
+  margin: 0 0 16px;
+  color: var(--mut);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+.upd .btn {
+  width: 100%;
+  margin-top: 8px;
+}
+@keyframes updf {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ============================================================
+   14. OVERLAY SERTIFIKAT & KONFETI
+   ============================================================ */
+.ov {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(20, 10, 50, 0.88);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 16px;
+}
+.ov img {
+  max-width: min(96vw, 900px);
+  max-height: 68vh;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+.ov .btn {
+  text-decoration: none;
+}
+.cf {
+  position: fixed;
+  top: -40px;
+  z-index: 70;
+  font-size: 26px;
+  pointer-events: none;
+  animation: fall 2.4s linear forwards;
+}
+@keyframes fall {
+  to {
+    transform: translateY(112vh) rotate(360deg);
+  }
+}
+/* --- Tema anak-anak (warna pastel lembut, kontras tetap nyaman dibaca; navbar jingga muda) --- */
+
+/* ============================================================
+   15. TEMA ANAK-ANAK
+   Variabel warna + penyesuaian bentuk (lebih bulat) dan font Fredoka.
+   ============================================================ */
+:root[data-theme='anak'] {
+  --lk: #a9501d;
+  --bg1: #fdf1d6;
+  --bg2: #e2f1f6;
+  --paper: #fffaf2;
+  --card: #fff;
+  --ink: #4a3470;
+  --mut: #755d9a;
+  --pri: #f5a55c;
+  --on: #4a2a10;
+  --line: #f6dcb2;
+  --gold: #f2b84b;
+  --emc: #176b3c;
+  --ok: #2aa862;
+  --bad: #dc5f63;
+  --c1: #e6def7;
+  --c2: #fcdde5;
+  --c3: #fdecb9;
+  --c4: #d6e9f6;
+  --h1: #fde6ad;
+  --h2: #f9cdd9;
+  --s1: #f9cd8c;
+  --s2: #f4ab62;
+  --sf: #59340f;
+  --son: #fffaf2;
+  --sonf: #9c4d17;
+  --sb: rgba(89, 52, 15, 0.1);
+  --sh: 0 5px 12px rgba(150, 80, 25, 0.26);
+  --bsh: rgba(236, 150, 70, 0.32);
+  --lg1: #ffd7a0;
+  --lg2: #ee8a2e;
+  --tile: #fffaf2;
+  color-scheme: light;
+}
+[data-theme='anak'] body {
+  font-family: 'Fredoka', 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 17px;
+}
+[data-theme='anak'] b,
+[data-theme='anak'] strong,
+[data-theme='anak'] .brand,
+[data-theme='anak'] .gr,
+[data-theme='anak'] .nv,
+[data-theme='anak'] .btn,
+[data-theme='anak'] .pill,
+[data-theme='anak'] .bd,
+[data-theme='anak'] .back {
+  font-weight: 600;
+}
+[data-theme='anak'] h1 {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+[data-theme='anak'] .hero h2 {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+[data-theme='anak'] .sh {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+[data-theme='anak'] .sc b {
+  font-size: 26px;
+  font-weight: 600;
+}
+[data-theme='anak'] .eb {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+[data-theme='anak'] h1,
+[data-theme='anak'] .sh,
+[data-theme='anak'] .eb,
+[data-theme='anak'] .back,
+[data-theme='anak'] .dt b,
+[data-theme='anak'] .btn.ghost {
+  color: #a9501d;
+}
+[data-theme='anak'] .btn.ghost {
+  border-color: #f0a15a;
+}
+[data-theme='anak'] .side,
+[data-theme='anak'] .main {
+  border-radius: 34px;
+}
+[data-theme='anak'] .side {
+  border: 2px solid rgba(255, 255, 255, 0.55);
+}
+[data-theme='anak'] .nv {
+  border-radius: 22px;
+}
+[data-theme='anak'] .nv:not(.on):hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+[data-theme='anak'] .hero {
+  border-radius: 30px;
+  border: 2px dashed rgba(255, 255, 255, 0.7);
+}
+[data-theme='anak'] .btn {
+  border-radius: 22px;
+  font-size: 17px;
+  box-shadow: 0 6px 14px var(--bsh);
+}
+[data-theme='anak'] .btn:not(.ghost) {
+  border-bottom: 4px solid rgba(74, 42, 16, 0.14);
+}
+[data-theme='anak'] .lv,
+[data-theme='anak'] .sc,
+[data-theme='anak'] .opt,
+[data-theme='anak'] .bgi,
+[data-theme='anak'] .chip {
+  border-radius: 24px;
+}
+[data-theme='anak'] .lv,
+[data-theme='anak'] .opt,
+[data-theme='anak'] .bgi,
+[data-theme='anak'] .chip {
+  border-width: 2px;
+}
+[data-theme='anak'] .opt {
+  font-size: 18px;
+  padding: 15px;
+  font-weight: 500;
+}
+[data-theme='anak'] .opt.ar {
+  font-size: 46px;
+  padding: 8px 14px;
+}
+[data-theme='anak'] .bd {
+  border-radius: 50%;
+  background: var(--c3);
+  color: #9c4d17;
+}
+[data-theme='anak'] .bar {
+  height: 14px;
+}
+[data-theme='anak'] .win {
+  border-radius: 26px;
+  border: 2px solid #f6d08f;
+}
+[data-theme='anak'] .stars {
+  font-size: 56px;
+}
+[data-theme='anak'] .st .sc:nth-child(1) .ic,
+[data-theme='anak'] .st .sc:nth-child(1) .ln {
+  background: #8e73d6 !important;
+}
+[data-theme='anak'] .st .sc:nth-child(2) .ic,
+[data-theme='anak'] .st .sc:nth-child(2) .ln {
+  background: #e87a98 !important;
+}
+[data-theme='anak'] .st .sc:nth-child(3) .ic,
+[data-theme='anak'] .st .sc:nth-child(3) .ln {
+  background: #dd8f2c !important;
+}
+[data-theme='anak'] .st .sc:nth-child(4) .ic,
+[data-theme='anak'] .st .sc:nth-child(4) .ln {
+  background: #5a9bd8 !important;
+}
+[data-theme='anak'] .sc em {
+  color: #176b3c;
+}
+
+/* ============================================================
+   16. RESPONSIF: tampilan layar kecil (HP)
+   ============================================================ */
+@media (max-width: 860px) {
+  .app {
+    grid-template-columns: 1fr;
+    padding: 10px 10px calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+  .side {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    top: auto;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    height: auto;
+    border-radius: 30px;
+    padding: 8px;
+    z-index: 40;
+    flex-direction: row;
+  }
+  .av,
+  .gr,
+  .brand {
+    display: none;
+  }
+  #nav {
+    flex-direction: row;
+    gap: 2px;
+  }
+  .nv {
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 4px;
+    font-size: 11px;
+    justify-content: center;
+    border-radius: 22px;
+    min-height: 54px;
+  }
+  .main {
+    padding: 20px 16px;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+  .st {
+    grid-template-columns: 1fr 1fr;
+  }
+  .lvs {
+    grid-template-columns: 1fr;
+  }
+  h1 {
+    font-size: 26px;
+  }
+  .tools {
+    width: 100%;
+  }
+  .srch {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+}
+
+/* ============================================================
+   17. AJAKAN PREMIUM & KOMPONEN KECIL
+   ============================================================ */
+.up {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  background: linear-gradient(120deg, var(--h1), var(--h2));
+  border-radius: 20px;
+  padding: 14px 18px;
+  margin: 18px 0 6px;
+}
+.up .ua {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.up .btn {
+  padding: 10px 18px;
+  font-size: 14px;
+}
+.stp {
+  text-align: left;
+  margin: 10px auto 14px;
+  padding-left: 22px;
+  max-width: 520px;
+}
+.stp li {
+  margin: 4px 0;
+}
+.srch.full {
+  width: 100%;
+  margin: 0 0 14px;
+}
+.sec {
+  margin-top: 22px;
+}
+.sec .sh {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+/* ============================================================
+   18. AKSESIBILITAS: kurangi animasi
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+/* motivasi islami */
+
+/* ============================================================
+   19. KARTU MOTIVASI ISLAMI
+   ============================================================ */
+.mot {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-inline-start: 5px solid var(--gold);
+  border-radius: 20px;
+  padding: 16px 20px 14px;
+  margin: 0 0 16px;
+  box-shadow: 0 6px 18px rgba(60, 40, 140, 0.08);
+}
+.mot .mh {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.mot .mn {
+  background: transparent;
+  border: 1.5px solid var(--line);
+  color: var(--lk);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mot .lead {
+  margin: 0 0 6px;
+  color: var(--mut);
+  font-size: 14px;
+}
+.mot .mar {
+  font-family: var(--fa);
+  direction: rtl;
+  unicode-bidi: isolate;
+  font-size: 30px;
+  line-height: 1.95;
+  text-align: center;
+  color: var(--ink);
+  margin: 4px 0;
+}
+.mot .mtr {
+  margin: 2px 0 6px;
+  text-align: center;
+  font-style: italic;
+  font-size: 15px;
+}
+.mot .msrc {
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--mut);
+  font-weight: 700;
+}
+[data-theme='anak'] .mot {
+  border-radius: 26px;
+  border: 2px solid #f6d08f;
+  border-inline-start: 6px solid var(--gold);
+}
+@media (max-width: 560px) {
+  .mot .mar {
+    font-size: 26px;
+  }
+}
