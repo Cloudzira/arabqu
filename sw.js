@@ -1,15 +1,25 @@
-/* Service worker ArabQu: aplikasi bisa dibuka offline. Naikkan angka V saat ada pembaruan besar. */
-const V='arabqu-v4',SHELL=['./','index.html','manifest.json','config.js','icon-192.png','icon-512.png'];
+/* Service worker ArabQu: aplikasi bisa dibuka offline. Naikkan angka V saat ada pembaruan besar.
+   File milik aplikasi (index.html, config.js, dll.) memakai "jaringan dulu": kode akses/hash baru di config.js
+   langsung berlaku saat online, dan cache hanya dipakai saat offline. Kunci cache tanpa ?query,
+   jadi tautan ?akses=KODE tidak pernah tersimpan di cache. */
+const V='arabqu-v5',SHELL=['./','index.html','manifest.json','config.js','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
   const u=new URL(r.url);if(u.hostname==='api.quran.com')return;
-  e.respondWith(caches.match(r).then(hit=>{
-    const net=fetch(r).then(res=>{
-      if(res.ok&&(u.origin===location.origin||/fonts\.(googleapis|gstatic)\.com|verses\.quran\.(com|foundation)/.test(u.hostname)))caches.open(V).then(c=>c.put(r,res.clone()));
+  if(u.origin===location.origin){
+    const key=new Request(u.origin+u.pathname);
+    e.respondWith(fetch(r).then(res=>{
+      if(res.ok){const c=res.clone();caches.open(V).then(x=>x.put(key,c))}
       return res;
-    }).catch(()=>hit);
-    return hit||net;
-  }));
+    }).catch(()=>caches.match(key).then(h=>h||(r.mode==='navigate'?caches.match('index.html'):Response.error()))));
+    return;
+  }
+  if(/fonts\.(googleapis|gstatic)\.com|verses\.quran\.(com|foundation)/.test(u.hostname)){
+    e.respondWith(caches.match(r).then(hit=>hit||fetch(r).then(res=>{
+      if(res.ok){const c=res.clone();caches.open(V).then(x=>x.put(r,c))}
+      return res;
+    })));
+  }
 });

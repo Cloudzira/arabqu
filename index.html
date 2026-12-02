@@ -19,12 +19,14 @@
 <style>
 :root{--bg1:#e8e1fb;--bg2:#f6f1fd;--paper:#fbf8f5;--card:#fff;--ink:#241a4d;--mut:#6b6590;--pri:#6c52cc;--on:#fff;--line:#e6e0f3;--gold:#e0a82a;--ok:#2e9e5b;--bad:#d64545;--emc:#1f7a45;--c1:#e6e0f8;--c2:#fadcdc;--c3:#fdeec6;--c4:#dce7fc;--h1:#d9d0f6;--h2:#c3b5f0;
 --s1:#7b63d9;--s2:#5b43b8;--sf:#fff;--son:#fff;--sonf:#6c52cc;--sb:transparent;--sh:0 6px 16px rgba(30,10,90,.25);
---fa:"Amiri Quran",Amiri,"Scheherazade New","Noto Naskh Arabic",serif;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
-:root[data-theme="dark"]{--bg1:#120d2b;--bg2:#1b1442;--paper:#1c1640;--card:#262058;--ink:#ece8ff;--mut:#a59fcb;--pri:#a690ff;--on:#1a1240;--line:#322a66;--emc:#7ee0a8;--c1:#2c2460;--c2:#47253f;--c3:#473d20;--c4:#20315a;--h1:#3b3080;--h2:#2b2262;--s1:#2d2668;--s2:#1c1648;--sf:#cfc8f5;--son:#a690ff;--sonf:#1a1240;--sb:rgba(166,144,255,.22);--sh:0 6px 16px rgba(0,0,0,.4);color-scheme:dark}
+--lk:#6c52cc;--fa:"Amiri Quran",Amiri,"Scheherazade New","Noto Naskh Arabic",serif;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+:root[data-theme="dark"]{--lk:#b8a8ff;--bg1:#120d2b;--bg2:#1b1442;--paper:#1c1640;--card:#262058;--ink:#ece8ff;--mut:#a59fcb;--pri:#a690ff;--on:#1a1240;--line:#322a66;--emc:#7ee0a8;--c1:#2c2460;--c2:#47253f;--c3:#473d20;--c4:#20315a;--h1:#3b3080;--h2:#2b2262;--s1:#2d2668;--s2:#1c1648;--sf:#cfc8f5;--son:#a690ff;--sonf:#1a1240;--sb:rgba(166,144,255,.22);--sh:0 6px 16px rgba(0,0,0,.4);color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;color:var(--ink);font:500 16px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 button,input{font-family:inherit;color:inherit}
+a:not(.btn){color:var(--lk)}
+a.btn{text-decoration:none}
 :focus-visible{outline:3px solid var(--pri);outline-offset:2px}
 svg.i{width:20px;height:20px;flex:none}
 .app{display:grid;grid-template-columns:238px minmax(0,1fr);gap:18px;max-width:1240px;margin:0 auto;padding:18px}
@@ -78,8 +80,8 @@ h1{font-size:32px;line-height:1.1;margin:0;font-weight:800}
 footer{margin:34px 0 4px;text-align:center;color:var(--mut);font-size:14px}footer .heart{color:#e11d48}footer a{color:var(--pri);text-decoration:none}
 .soc{display:flex;gap:18px;justify-content:center;margin-top:10px}.soc a{color:var(--mut);display:inline-flex}.soc svg{width:22px;height:22px}
 .tt{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(100px + env(safe-area-inset-bottom,0px));background:#241a4d;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;z-index:30}
-#sp{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,#7b63d9,#4f3aa8);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:opacity .4s}
-#sp.off{opacity:0;pointer-events:none}#sp svg{width:72px;height:72px}#sp small{color:#d9d0f6}
+#sp{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,var(--s1),var(--s2));color:var(--sf);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:opacity .4s}
+#sp.off{opacity:0;pointer-events:none}#sp svg{width:72px;height:72px}#sp small{opacity:.85}
 
 /* --- Mushaf Madinah (QCF v4), suara, hadiah --- */
 .nv svg.i{width:23px;height:23px;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
@@ -98,8 +100,8 @@ html.nosnd .spk{display:none!important}
 .ov .btn{text-decoration:none}
 .cf{position:fixed;top:-40px;z-index:70;font-size:26px;pointer-events:none;animation:fall 2.4s linear forwards}
 @keyframes fall{to{transform:translateY(112vh) rotate(360deg)}}
-/* --- Tema anak-anak (warna lembut) --- */
-:root[data-theme="anak"]{--bg1:#fff3dc;--bg2:#e3f4fb;--paper:#fffdf9;--card:#fff;--ink:#4a3b6b;--mut:#7a6f99;--pri:#eb8f72;--on:#4a2a1d;--line:#f5e4cf;--gold:#f6bd4b;--emc:#2f8a57;--ok:#43a572;--bad:#e06a6a;--c1:#ffeadf;--c2:#ffe3ec;--c3:#fff6d3;--c4:#e2f3ff;--h1:#ffe6c9;--h2:#fbd8e6;--s1:#a9ddf6;--s2:#80bff0;--sf:#fff;--son:#fff;--sonf:#4a88c8;--sb:transparent;--sh:0 6px 14px rgba(74,136,200,.28);color-scheme:light}
+/* --- Tema anak-anak (warna cerah & pekat; navbar jingga senada tombol) --- */
+:root[data-theme="anak"]{--lk:#c2410c;--bg1:#ffe9a8;--bg2:#bfe9ff;--paper:#fffaf0;--card:#fff;--ink:#33195c;--mut:#6a4f9c;--pri:#ff8a1f;--on:#3b1a00;--line:#ffd08a;--gold:#ffb300;--emc:#177a43;--ok:#22a45d;--bad:#e5484d;--c1:#d8c8ff;--c2:#ffc0d3;--c3:#ffe27a;--c4:#a9dcff;--h1:#ffc94d;--h2:#ff9fbf;--s1:#ffb81c;--s2:#ff8a1f;--sf:#3b1a00;--son:#fff;--sonf:#b93a00;--sb:rgba(59,26,0,.14);--sh:0 5px 12px rgba(185,58,0,.35);color-scheme:light}
 [data-theme="anak"] body{font-family:"Fredoka","Plus Jakarta Sans",system-ui,sans-serif;font-size:17px}
 [data-theme="anak"] b,[data-theme="anak"] strong,[data-theme="anak"] .brand,[data-theme="anak"] .gr,[data-theme="anak"] .nv,[data-theme="anak"] .btn,[data-theme="anak"] .pill,[data-theme="anak"] .bd,[data-theme="anak"] .back{font-weight:600}
 [data-theme="anak"] h1{font-size:28px;font-weight:600;line-height:1.2}
@@ -107,23 +109,28 @@ html.nosnd .spk{display:none!important}
 [data-theme="anak"] .sh{font-size:22px;font-weight:600;line-height:1.3}
 [data-theme="anak"] .sc b{font-size:26px;font-weight:600}
 [data-theme="anak"] .eb{text-transform:none;letter-spacing:0;font-size:14px;font-weight:600}
-[data-theme="anak"] h1,[data-theme="anak"] .sh,[data-theme="anak"] .eb,[data-theme="anak"] .back,[data-theme="anak"] .win .ar,[data-theme="anak"] .dt b,[data-theme="anak"] .btn.ghost{color:#c4623f}
-[data-theme="anak"] .btn.ghost{border-color:#eb8f72}
+[data-theme="anak"] h1,[data-theme="anak"] .sh,[data-theme="anak"] .eb,[data-theme="anak"] .back,[data-theme="anak"] .win .ar,[data-theme="anak"] .dt b,[data-theme="anak"] .btn.ghost{color:#c2410c}
+[data-theme="anak"] .btn.ghost{border-color:#ff8a1f}
 [data-theme="anak"] .side,[data-theme="anak"] .main{border-radius:34px}
+[data-theme="anak"] .side{border:3px solid rgba(255,255,255,.7)}
+[data-theme="anak"] .av{background:rgba(255,255,255,.6);border-color:#fff}
 [data-theme="anak"] .nv{border-radius:22px}
+[data-theme="anak"] .nv:not(.on):hover{background:rgba(255,255,255,.35)}
 [data-theme="anak"] .hero{border-radius:30px;border:3px dashed rgba(255,255,255,.95)}
-[data-theme="anak"] .btn{border-radius:22px;font-size:17px;box-shadow:0 6px 14px rgba(235,143,114,.28)}
-[data-theme="anak"] .btn:not(.ghost){border-bottom:3px solid rgba(74,42,29,.12)}
+[data-theme="anak"] .btn{border-radius:22px;font-size:17px;box-shadow:0 6px 14px rgba(255,138,31,.4)}
+[data-theme="anak"] .btn:not(.ghost){border-bottom:4px solid rgba(59,26,0,.22)}
 [data-theme="anak"] .lv,[data-theme="anak"] .sc,[data-theme="anak"] .opt,[data-theme="anak"] .bgi,[data-theme="anak"] .chip{border-radius:24px}
+[data-theme="anak"] .lv,[data-theme="anak"] .opt,[data-theme="anak"] .bgi,[data-theme="anak"] .chip{border-width:2px}
 [data-theme="anak"] .opt{font-size:18px;padding:15px;font-weight:500}
-[data-theme="anak"] .bd{border-radius:50%;background:var(--c3);color:#c4623f}
+[data-theme="anak"] .bd{border-radius:50%;background:var(--c3);color:#b93a00}
 [data-theme="anak"] .bar{height:14px}
-[data-theme="anak"] .win{border-radius:26px;border:2px solid #ffe3c4}
+[data-theme="anak"] .win{border-radius:26px;border:3px solid #ffb81c}
 [data-theme="anak"] .stars{font-size:56px}
-[data-theme="anak"] .st .sc:nth-child(1) .ic,[data-theme="anak"] .st .sc:nth-child(1) .ln{background:#b9a9f0!important}
-[data-theme="anak"] .st .sc:nth-child(2) .ic,[data-theme="anak"] .st .sc:nth-child(2) .ln{background:#f4a5ba!important}
-[data-theme="anak"] .st .sc:nth-child(3) .ic,[data-theme="anak"] .st .sc:nth-child(3) .ln{background:#f1c36c!important}
-[data-theme="anak"] .st .sc:nth-child(4) .ic,[data-theme="anak"] .st .sc:nth-child(4) .ln{background:#8fbff2!important}
+[data-theme="anak"] .st .sc:nth-child(1) .ic,[data-theme="anak"] .st .sc:nth-child(1) .ln{background:#7c4dff!important}
+[data-theme="anak"] .st .sc:nth-child(2) .ic,[data-theme="anak"] .st .sc:nth-child(2) .ln{background:#ff4f81!important}
+[data-theme="anak"] .st .sc:nth-child(3) .ic,[data-theme="anak"] .st .sc:nth-child(3) .ln{background:#f08c00!important}
+[data-theme="anak"] .st .sc:nth-child(4) .ic,[data-theme="anak"] .st .sc:nth-child(4) .ln{background:#1e88e5!important}
+[data-theme="anak"] .sc em{color:#0f6b38}
 @media(max-width:860px){
 .app{grid-template-columns:1fr;padding:10px 10px calc(92px + env(safe-area-inset-bottom,0px))}
 .side{position:fixed;left:10px;right:10px;top:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));height:auto;border-radius:30px;padding:8px;z-index:10;flex-direction:row}
@@ -131,6 +138,11 @@ html.nosnd .spk{display:none!important}
 .nv{flex-direction:column;gap:2px;padding:8px 4px;font-size:11px;justify-content:center;border-radius:22px}
 .main{padding:20px 16px}.hero{grid-template-columns:1fr;padding:20px}.st{grid-template-columns:1fr 1fr}.lvs{grid-template-columns:1fr}
 h1{font-size:26px}.tools{width:100%}.srch{flex:1 1 0;width:auto;min-width:0}}
+.up{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(120deg,var(--h1),var(--h2));border-radius:20px;padding:14px 18px;margin:18px 0 6px}
+.up .ua{display:flex;gap:8px;flex-wrap:wrap}.up .btn{padding:10px 18px;font-size:14px}
+.stp{text-align:left;margin:10px auto 14px;padding-left:22px;max-width:520px}.stp li{margin:4px 0}
+.srch.full{width:100%;margin:0 0 14px}
+.sec{margin-top:22px}.sec .sh{font-size:20px;margin-bottom:10px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -145,12 +157,7 @@ h1{font-size:26px}.tools{width:100%}.srch{flex:1 1 0;width:auto;min-width:0}}
   <section class="main">
     <div class="hd">
       <div><h1 id="ttl">Beranda</h1><div class="dt" id="dt"></div></div>
-      <div class="tools">
-        <label class="srch"><span data-ic="search"></span><input id="q" placeholder="Cari kata Arab atau arti…" oninput="srch(this.value)" aria-label="Cari kata"></label>
-        <button class="ib" onclick="theme()" aria-label="Ganti tema terang/gelap" data-ic="sun"></button>
-        <button class="ib" onclick="rapor()" aria-label="Profil dan rapor" data-ic="user"></button>
-      </div>
-    </div>
+        </div>
     <div id="c"></div>
     <footer>
       <div>Crafted with <span class="heart">♥</span> by <a href="https://kurniapedia.my.id/" target="_blank" rel="noopener"><b>Kurniapedia</b></a> 2026</div>
@@ -199,15 +206,12 @@ try{S=Object.assign(S,JSON.parse(localStorage.getItem('arabqu2')))}catch(e){}
 const save=()=>{try{localStorage.setItem('arabqu2',JSON.stringify(S))}catch(e){}};
 const streakNow=()=>(S.last===day(new Date())||S.last===yest())?S.streak:0;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e});
+const TC={light:'#6c52cc',dark:'#120d2b',anak:'#ff8a1f'};
+function metaTheme(){const m=document.querySelector('meta[name=theme-color]');if(m)m.content=TC[document.documentElement.dataset.theme]||TC.light}
 function setTheme(t){
   document.documentElement.dataset.theme=t;try{localStorage.setItem('arabqu-theme',t)}catch(e){}
-  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='anak'?'#2b7fd8':'#6c52cc';
-  greet();
-  if(V==='rapor')rapor();else if(W.length&&document.querySelector('#c .hero'))home();
-}
-function theme(){
-  const o=['light','dark','anak'],n=o[(o.indexOf(document.documentElement.dataset.theme)+1)%3];
-  setTheme(n);msg('Tema: '+{light:'Terang',dark:'Gelap',anak:'Anak-anak'}[n]);
+  metaTheme();greet();
+  if(V==='profil')profil();else if(W.length&&document.querySelector('#c .hero'))home();
 }
 function msg(t){const d=document.createElement('div');d.className='tt';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
 function say(r){if(!HAS)return;const u=new SpeechSynthesisUtterance(W[r][0]);u.voice=AV;u.lang=AV.lang;u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}
@@ -227,15 +231,15 @@ function hijri(d){
     if(!/20\d\d/.test(t))return /\bH\b/.test(t)?t:t+' H'}catch(e){}
   return hijriTab(d);
 }
-function hoSet(v){S.ho=Math.max(-2,Math.min(2,(S.ho||0)+v));save();greet();rapor()}
-function mfSet(v){S.mf=v;save();rapor()}
+function hoSet(v){S.ho=Math.max(-2,Math.min(2,(S.ho||0)+v));save();greet();profil()}
+function mfSet(v){S.mf=v;save();profil()}
 function greet(){
   $('gr').textContent=(KID()?'Halo, ':'Assalamu’alaikum, ')+(S.name||(KID()?'Sahabat Cilik':'Sahabat'))+'!'+(KID()?' 🌟':'');
   $('dt').innerHTML=`<b>${hijri()}</b>${new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}`;
 }
-const NAV=[['home','Beranda','home'],['quiz','Latihan','play'],['kamus','Kamus','book'],['hadiah','Hadiah','gift'],['rapor','Rapor','chart']];
+const NAV=[['home','Beranda','home'],['quiz','Latihan','play'],['kamus','Kamus','book'],['hadiah','Hadiah','gift'],['profil','Profil','user']];
 function setNav(k){V=k;$('nav').innerHTML=NAV.map(n=>`<button class="nv ${n[0]===k?'on':''}" onclick="nav('${n[0]}')">${ic(n[2])}<span>${n[1]}</span></button>`).join('')}
-function nav(k){({home:home,quiz:()=>startQuiz(-1),kamus:kamus,hadiah:hadiah,rapor:rapor})[k]()}
+function nav(k){({home:home,quiz:()=>startQuiz(-1),kamus:kamus,hadiah:hadiah,profil:profil})[k]()}
 function show(h,t,k){$('c').innerHTML=h;$('ttl').textContent=t;setNav(k);scrollTo(0,0);hydrate()}
 
 
@@ -271,36 +275,67 @@ const old=()=>W.length>0&&W[0].length<5;
 const oldBanner=()=>old()?`<div class="fb no" style="margin:0 0 14px"><b>Perbarui data kata</b><br>Data kata di perangkat ini belum memuat huruf mushaf Madinah (QCF v4). Unduh ulang sekali saja; progres belajarmu tetap tersimpan.<button class="btn b" onclick="runBuild()">Perbarui data (butuh internet)</button></div>`:'';
 
 
-/* ===== PREMIUM (kode akses) ===== */
-async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(t).trim().toUpperCase()));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+/* ===== PREMIUM (kode akses) =====
+   Alur checkout: Beli di Lynk.id -> pembeli menerima tautan ?akses=KODE (atau kodenya) -> aplikasi mencocokkan hash SHA-256 -> Premium aktif.
+   Hanya satu tempat untuk memasukkan kode: tab Profil. Tempat lain hanya menampilkan ajakan singkat (up). */
+const K256=[],H256=[];(function(){const pr=n=>{for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true};for(let n=2,c=0;c<64;n++)if(pr(n)){K256.push(Math.floor((Math.cbrt(n)%1)*4294967296));if(c<8)H256.push(Math.floor((Math.sqrt(n)%1)*4294967296));c++}})();
+function sha256js(str){   /* cadangan jika crypto.subtle tidak ada (mis. dibuka lewat http biasa) */
+  const m=new TextEncoder().encode(str),l=m.length,n=((l+9+63)>>6)<<6,b=new Uint8Array(n),dv=new DataView(b.buffer);
+  b.set(m);b[l]=128;dv.setUint32(n-8,Math.floor(l*8/4294967296));dv.setUint32(n-4,(l*8)>>>0);
+  const h=H256.slice(),w=new Uint32Array(64),r=(x,k)=>(x>>>k)|(x<<(32-k));
+  for(let o=0;o<n;o+=64){
+    for(let i=0;i<16;i++)w[i]=dv.getUint32(o+i*4);
+    for(let i=16;i<64;i++){const a=w[i-15],c=w[i-2];w[i]=(w[i-16]+(r(a,7)^r(a,18)^(a>>>3))+w[i-7]+(r(c,17)^r(c,19)^(c>>>10)))>>>0}
+    let[a,bb,c,d,e,f,g,hh]=h;
+    for(let i=0;i<64;i++){
+      const t1=(hh+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K256[i]+w[i])>>>0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&bb)^(a&c)^(bb&c)))>>>0;
+      hh=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=bb;bb=a;a=(t1+t2)>>>0;
+    }
+    [a,bb,c,d,e,f,g,hh].forEach((v,i)=>h[i]=(h[i]+v)>>>0);
+  }
+  return h.map(x=>x.toString(16).padStart(8,'0')).join('');
+}
+/* kode dinormalkan: boleh ditempel utuh dari tautan (…?akses=KODE), huruf besar/kecil & spasi diabaikan */
+const cleanKode=t=>{t=String(t||'').trim();const m=t.match(/[?&]akses=([^&#\s]+)/i);if(m)t=decodeURIComponent(m[1]);return t.replace(/\s+/g,'').toUpperCase()};
+async function sha(t){
+  const k=cleanKode(t);
+  try{if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(k));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}}catch(e){}
+  return sha256js(k);
+}
+const buyOk=()=>/^https?:\/\//.test(CFG.buyUrl||'');
+let JUSTPRO=false;
 async function initPro(){
-  try{const h=localStorage.getItem('arabqu-pro');PRO=!!h&&CFG.proHashes.includes(h)}catch(e){}
+  try{const h=localStorage.getItem('arabqu-pro');PRO=!!h&&CFG.proHashes.includes(h)}catch(e){}   // hash yang dicabut di config.js otomatis tidak berlaku lagi
   try{
     const u=new URL(location.href),k=u.searchParams.get('akses');
     if(k){
-      if(!PRO&&crypto.subtle){const h=await sha(k);if(CFG.proHashes.includes(h)){PRO=true;try{localStorage.setItem('arabqu-pro',h)}catch(e){}}}
+      const h=await sha(k);
+      if(CFG.proHashes.includes(h)){if(!PRO)JUSTPRO=true;PRO=true;try{localStorage.setItem('arabqu-pro',h)}catch(e){}}
+      else if(!PRO)setTimeout(()=>msg('Kode pada tautan tidak valid. Hubungi penjual.'),800);
       u.searchParams.delete('akses');history.replaceState(null,'',u.pathname+u.search+u.hash);   // sembunyikan kode dari alamat
     }
   }catch(e){}
 }
 async function unlock(v){
-  if(!String(v||'').trim()){msg('Ketik kode akses dulu');return}
-  if(!(window.crypto&&crypto.subtle)){msg('Buka aplikasi lewat alamat https');return}
+  if(!cleanKode(v)){msg('Ketik kode akses dulu');return}
   const h=await sha(v);
-  if(!CFG.proHashes.includes(h)){msg('Kode tidak valid');return}
+  if(!CFG.proHashes.includes(h)){msg('Kode tidak valid. Periksa lagi, lalu coba ulang.');return}
   PRO=true;try{localStorage.setItem('arabqu-pro',h)}catch(e){}
   msg('Premium aktif. Terima kasih! 🎉');confetti();greet();home();
 }
-const buy=()=>`<a class="btn b" href="${CFG.buyUrl}" target="_blank" rel="noopener">🔓 Beli ArabQu Premium</a>`;
+const buy=()=>buyOk()?`<a class="btn b" href="${CFG.buyUrl}" target="_blank" rel="noopener">🔓 Beli ArabQu Premium</a>`:`<p class="fb no">Tautan pembelian belum diatur oleh pengelola aplikasi.</p>`;
+/* Formulir lengkap (beli + aktivasi): HANYA di tab Profil */
 function wall(t){
-  if(!LV.length)return '';
-  const more=Math.max(0,W.length-LV[0].e);
+  const n=LV.length,more=n?Math.max(0,W.length-LV[0].e):0;
   return `<div class="pw"><div style="font-size:38px">🔓</div><h3 class="sh" style="font-size:21px">${t||'Buka semua level dengan ArabQu Premium'}</h3>
-  <p class="mut">Versi gratis mencakup Level 1 (${LV[0].e-LV[0].s} kata). Premium membuka Level 2 sampai ${LV.length} (${more.toLocaleString('id-ID')} kata lainnya), kamus lengkap, dan sertifikat semua level. Setelah membayar, buka tautan akses yang dikirim ke emailmu.</p>
+  <p class="mut">Gratis: Level 1${n?` (${LV[0].e-LV[0].s} kata)`:''}. Premium: Level 2 sampai ${n||10}${n?` (${more.toLocaleString('id-ID')} kata lainnya)`:''}, kamus lengkap, dan sertifikat semua level.</p>
   ${buy()}
-  <div class="nm"><input id="kd" placeholder="Punya kode akses?" aria-label="Kode akses" autocapitalize="characters" autocomplete="off"><button class="btn" onclick="unlock($('kd').value)">Aktifkan</button></div></div>`;
+  <ol class="stp mut"><li>Beli di Lynk.id dan selesaikan pembayaran.</li><li>Buka tautan akses yang dikirim ke emailmu. Premium aktif otomatis.</li><li>Atau tempel kode / tautannya di bawah, lalu ketuk Aktifkan.</li></ol>
+  <div class="nm"><input id="kd" placeholder="Kode akses atau tautan" aria-label="Kode akses" autocapitalize="characters" autocomplete="off" onkeydown="if(event.key==='Enter')unlock(this.value)"><button class="btn" onclick="unlock($('kd').value)">Aktifkan</button></div></div>`;
 }
-const mini=()=>PRO?'':`<p class="fb no">Versi gratis hanya memuat Level 1. <a href="${CFG.buyUrl}" target="_blank" rel="noopener"><b>Beli Premium</b></a> atau <a href="#" onclick="rapor();return false"><b>masukkan kode akses</b></a>.</p>`;
+/* Ajakan singkat untuk layar lain: tombol beli + arahkan ke Profil, tanpa formulir ganda */
+const up=t=>PRO?'':`<div class="up"><div><b>🔓 ${t||'Buka semua level dengan Premium'}</b><br><small>Level 2${LV.length>2?' sampai '+LV.length:''}, kamus lengkap, dan sertifikat semua level.</small></div><div class="ua">${buyOk()?`<a class="btn" href="${CFG.buyUrl}" target="_blank" rel="noopener">Beli Premium</a>`:''}<button class="btn ghost" onclick="profil()">Punya kode?</button></div></div>`;
+const mini=()=>up('Kamus lengkap ada di Premium');
 
 /* ===== LEVEL ===== */
 const lvOf=r=>{for(let i=0;i<10;i++)if(r<LC[i+1])return i};
@@ -362,16 +397,16 @@ function dl(){
 }
 async function boot(){
   document.querySelectorAll('[data-ic]').forEach(e=>e.innerHTML=ic(e.dataset.ic));
-  greet();voices();await initPro();
+  metaTheme();greet();voices();await initPro();
   try{
     try{W=JSON.parse(localStorage.getItem(DATA_KEY))||[]}catch(e){W=[]}
     if(!W.length){try{const r=await fetch(DATA_FILE);if(r.ok)W=await r.json()}catch(e){W=[]}}
-    if(Array.isArray(W)&&W.length){init();home()}else{W=[];setup()}
+    if(Array.isArray(W)&&W.length){init();home();if(JUSTPRO){msg('Premium aktif. Terima kasih! 🎉');confetti()}}else{W=[];setup()}
   }finally{setTimeout(()=>{$('sp').classList.add('off');setTimeout(()=>$('sp').remove(),500)},500)}
 }
 
 /* ===== BERANDA ===== */
-function setName(v){S.name=v.trim().slice(0,20).replace(/[<>&"]/g,'');save();greet();msg('Tersimpan');V==='rapor'?rapor():home()}
+function setName(v){S.name=v.trim().slice(0,20).replace(/[<>&"]/g,'');save();greet();msg('Tersimpan');V==='profil'?profil():home()}
 function home(){
   const ul=LV.filter((_,i)=>open(i));let next=-1;
   for(const l of ul){const g=lessonsOf(l).find(g=>!S.done[g]);if(g!==undefined){next=g;break}}
@@ -382,16 +417,16 @@ function home(){
   show(`${oldBanner()}<div class="hero"><div>
     <h2>${KID()?'Halo, '+(S.name||'Sahabat Cilik')+'! 🌟':'Assalamu’alaikum, '+(S.name||'Sahabat')+'!'}</h2>
     <p>Ada <b>${W.length.toLocaleString('id-ID')}</b> kata Al-Qur’an menunggumu. Kamu sudah mengenal <b>${kw}</b> kata, sekitar <b>${pct}%</b> teksnya. Satu pelajaran kecil hari ini cukup berarti.</p>
-    ${S.name?'':`<div class="nm"><input id="nm0" placeholder="Siapa namamu?" maxlength="20" aria-label="Namamu"><button class="btn" onclick="setName($('nm0').value)">Simpan</button></div>`}
+    ${S.name?'':`<p class="mut"><a href="#" onclick="profil();return false"><b>Isi namamu di Profil</b></a> agar tercetak di sertifikat.</p>`}
     <button class="btn" onclick="${next>=0?`study(${next})`:'startQuiz(-1)'}">${ic('play')} Mulai belajar hari ini</button></div>
     <div class="win"><span class="pill">Kata hari ini</span><div class="ar">${A(wi)}</div><b>${k[1]}</b><br><small>muncul ${k[2]} kali</small><br>${spk(wi)}</div></div>
   <div class="st">${card('c1','#7a62d8','book','Kata dikenal',kw,'dari '+W.length+' kata')}${card('c2','#e5576b','cal','Hari konsisten',streakNow(),streakNow()?'Pertahankan!':'Mulai dari hari ini')}${card('c3','#d38a0a','check','Pelajaran selesai',dk.length,'dari '+Math.ceil(W.length/10))}${card('c4','#4a7de0','moon','Cakupan Al-Qur’an',pct+'%','teks yang kamu kenali')}</div>
   <div class="eb">Jalur belajar</div><h3 class="sh">Naik level, kenali seluruh kata.</h3>
-  <div class="lvs">${LV.map(l=>`<button class="lv ${open(l.i)?'':'lock'}" onclick="lvl(${l.i})"><span class="bd">${open(l.i)?l.i+1:'🔒'}</span><span class="g"><b>${NM[l.i]}</b><small>${edLock(l.i)?'Premium · ':''}kata ke-${l.s+1} sampai ${l.e}</small><div class="bar"><i style="width:${doneIn(l)/l.n*100}%"></i></div></span><small>${doneIn(l)}/${l.n}</small></button>`).join('')}</div>${PRO?'':wall()}`,'Beranda','home');
+  <div class="lvs">${LV.map(l=>`<button class="lv ${open(l.i)?'':'lock'}" onclick="lvl(${l.i})"><span class="bd">${open(l.i)?l.i+1:'🔒'}</span><span class="g"><b>${NM[l.i]}</b><small>${edLock(l.i)?'Premium · ':''}kata ke-${l.s+1} sampai ${l.e}</small><div class="bar"><i style="width:${doneIn(l)/l.n*100}%"></i></div></span><small>${doneIn(l)}/${l.n}</small></button>`).join('')}</div>${up()}`,'Beranda','home');
 }
 function lvl(i){
   const l=LV[i];let h=`<button class="back" onclick="home()">‹ Beranda</button>`;
-  if(edLock(i))h+=wall('Level '+(i+1)+' ada di ArabQu Premium');
+  if(edLock(i))h+=up('Level '+(i+1)+' ada di ArabQu Premium');
   else if(!open(i)){const p=LV[i-1];h+=`<p class="fb no">Level ini terkunci. Selesaikan minimal 80% pelajaran Level ${i} (sekarang ${doneIn(p)} dari ${p.n}, butuh ${Math.ceil(p.n*.8)}).</p>`}
   else h+=`<p class="mut">${l.n} pelajaran, 10 kata per pelajaran. Makin tinggi level, kata makin jarang dan soal makin sulit.</p><div class="grid">${lessonsOf(l).map(g=>`<button class="chip" onclick="study(${g})"><b>${g+1}</b><br><small>${'★'.repeat(S.done[g]||0)||'–'}</small></button>`).join('')}</div>`;
   show(h,`Level ${i+1}: ${NM[i]}`,'home');
@@ -411,8 +446,7 @@ function res(v){
   const lim=PRO?W.length:LV[0].e,idx=!v?range(0,30):range(0,lim).filter(r=>W[r][1].toLowerCase().includes(v)||strip(W[r][0]).includes(sv)).slice(0,60);
   $('rs').innerHTML=(v?`<p class="mut">${idx.length>=60?'60 hasil pertama':idx.length+' hasil'}</p>`:'<p class="mut">Kata teramai di Al-Qur’an. Ketik di kolom cari untuk mencari kata Arab atau artinya.</p>')+idx.map(row).join('')+mini();hydrate();
 }
-function kamus(){show('<div id="rs"></div>','Kamus','kamus');res($('q').value)}
-function srch(v){if(!W.length)return;if(V!=='kamus')kamus();else res(v)}
+function kamus(){show(`<label class="srch full">${ic('search')}<input id="q" placeholder="Cari kata Arab atau arti…" oninput="res(this.value)" aria-label="Cari kata" autocomplete="off"></label><div id="rs"></div>`,'Kamus','kamus');res('')}
 
 /* ===== RAPOR ===== */
 let rc=0;
@@ -424,30 +458,29 @@ async function share(){
   const u=location.href.split('?')[0],t='Belajar seluruh kata Al-Qur’an dengan ArabQu, gratis!';
   try{if(navigator.share)await navigator.share({title:'ArabQu',text:t,url:u});else{await navigator.clipboard.writeText(t+' '+u);msg('Tautan disalin')}}catch(e){}
 }
-function inst(){DP.prompt();DP=null;rapor()}
-function rapor(){
-  show(`<h3 class="sh" style="font-size:20px">Profil</h3>
-  <div class="nm"><input id="nm" value="${(S.name||'').replace(/"/g,'&quot;')}" placeholder="Namamu" maxlength="20" aria-label="Namamu"><button class="btn" onclick="setName($('nm').value)">Simpan</button></div>
+function inst(){DP.prompt();DP=null;profil()}
+function profil(){
+  const th=document.documentElement.dataset.theme;
+  show(`<div class="sec" style="margin-top:0"><h3 class="sh">Nama panggilan</h3>
+  <div class="nm"><input id="nm" value="${(S.name||'').replace(/"/g,'&quot;')}" placeholder="Namamu" maxlength="20" aria-label="Namamu"><button class="btn" onclick="setName($('nm').value)">Simpan</button></div></div>
   ${oldBanner()}
-  <h3 class="sh" style="font-size:20px;margin-top:22px">Edisi aplikasi</h3>
-  ${PRO?'<p class="fb good"><b>ArabQu Premium aktif.</b> Semua level dan kamus lengkap terbuka di perangkat ini.</p>':wall('Kamu memakai versi gratis (Level 1)')}
-  <h3 class="sh" style="font-size:20px;margin-top:22px">Tema</h3>
-  <div class="thm">${[['light','☀️ Terang'],['dark','🌙 Gelap'],['anak','🎈 Anak-anak']].map(t=>`<button class="btn ${document.documentElement.dataset.theme===t[0]?'':'ghost'}" onclick="setTheme('${t[0]}')">${t[1]}</button>`).join('')}</div>
-  <h3 class="sh" style="font-size:20px;margin-top:22px">Huruf Arab</h3>
+  <div class="sec"><h3 class="sh">Edisi aplikasi</h3>
+  ${PRO?'<p class="fb good"><b>ArabQu Premium aktif.</b> Semua level dan kamus lengkap terbuka di perangkat ini.</p>':wall('Kamu memakai versi gratis (Level 1)')}</div>
+  <div class="sec"><h3 class="sh">Tampilan</h3>
+  <div class="thm">${[['light','☀️ Terang'],['dark','🌙 Gelap'],['anak','🎈 Anak-anak']].map(t=>`<button class="btn ${th===t[0]?'':'ghost'}" onclick="setTheme('${t[0]}')">${t[1]}</button>`).join('')}</div>
   <div class="thm" style="grid-template-columns:1fr 1fr"><button class="btn ${S.mf===0?'ghost':''}" onclick="mfSet(1)">Mushaf Madinah</button><button class="btn ${S.mf===0?'':'ghost'}" onclick="mfSet(0)">Teks biasa</button></div>
-  <p class="mut">Mushaf Madinah memakai font QCF v4 per halaman mushaf. Butuh internet saat pertama kali memuat, lalu tersimpan untuk dipakai offline.</p>
-  <h3 class="sh" style="font-size:20px;margin-top:22px">Tanggal Hijriyah</h3>
+  <p class="mut">Mushaf Madinah memakai font QCF v4 per halaman mushaf. Butuh internet saat pertama kali memuat, lalu tersimpan untuk dipakai offline.</p></div>
+  <div class="sec"><h3 class="sh">Tanggal Hijriyah</h3>
   <p style="margin:0 0 8px">Hari ini: <b>${hijri()}</b></p>
   <div class="thm" style="grid-template-columns:1fr 1fr"><button class="btn ghost" onclick="hoSet(-1)">− 1 hari</button><button class="btn ghost" onclick="hoSet(1)">+ 1 hari</button></div>
-  <p class="mut">Dihitung dengan kalender Umm al-Qura (koreksi sekarang: ${(S.ho||0)>0?'+':''}${S.ho||0} hari). Geser sehari jika penetapan di daerahmu berbeda.</p>
-  <h3 class="sh" style="font-size:20px;margin-top:22px">Progres per level (total ${S.xp} XP)</h3>
-  ${LV.map(l=>`<div class="row"><span class="bd">${l.i+1}</span><div class="mean">${NM[l.i]}<div class="bar"><i style="width:${doneIn(l)/l.n*100}%"></i></div></div><small>${doneIn(l)}/${l.n}</small></div>`).join('')}
+  <p class="mut">Dihitung dengan kalender Umm al-Qura (koreksi sekarang: ${(S.ho||0)>0?'+':''}${S.ho||0} hari). Geser sehari jika penetapan di daerahmu berbeda.</p></div>
+  <div class="sec"><h3 class="sh">Aplikasi</h3>
   ${DP?'<button class="btn b" onclick="inst()">Pasang aplikasi di HP</button>':''}
   <button class="btn b ghost" onclick="share()">Bagikan ArabQu</button>
   <button class="btn b ghost" onclick="reset(this)">Reset progres</button>
-  ${admin?'<button class="btn b ghost" onclick="dl()">Unduh data kata-quran.json</button>':''}
-  <h3 class="sh" style="font-size:20px;margin-top:22px">Tentang</h3>
-  <p class="mut">ArabQu membantu mengenal seluruh kata dalam Al-Qur’an, dimulai dari yang paling sering muncul. Teks dan terjemah per kata bersumber dari Quran.com. Arti per kata bukan tafsir, jadi untuk makna ayat rujuklah guru atau kitab tafsir. Font mushaf Madinah (QCF v4) dimuat dari Quran Foundation. Progres tersimpan di perangkat ini.</p>`,'Rapor','rapor');
+  ${admin?'<button class="btn b ghost" onclick="dl()">Unduh data kata-quran.json</button>':''}</div>
+  <div class="sec"><h3 class="sh">Tentang</h3>
+  <p class="mut">ArabQu membantu mengenal seluruh kata dalam Al-Qur’an, dimulai dari yang paling sering muncul. Teks dan terjemah per kata bersumber dari Quran.com. Arti per kata bukan tafsir, jadi untuk makna ayat rujuklah guru atau kitab tafsir. Font mushaf Madinah (QCF v4) dimuat dari Quran Foundation. Progres tersimpan di perangkat ini.</p></div>`,'Profil','profil');
 }
 
 
@@ -493,11 +526,11 @@ function hadiah(){
   show(`<p class="mut">${got} dari ${BD.length} lencana sudah kamu raih, total ${S.xp} XP. Belajar rutin dan raih bintang untuk membuka lencana berikutnya.</p>
   <div class="bg">${BD.map(b=>`<div class="bgi ${S.bd[b.id]?'':'off'}"><div class="e">${b.e}</div><b>${b.n}</b><small>${b.d}</small>${S.bd[b.id]?`<small>✓ ${fd(S.bd[b.id],'short')}</small>`:''}</div>`).join('')}</div>
   <div class="eb">Sertifikat</div><h3 class="sh">Selesaikan semua pelajaran di satu level.</h3>
-  ${S.name?'':'<p class="fb no">Isi namamu di menu Rapor supaya tercetak di sertifikat.</p>'}
-  ${LV.map(l=>{const ok=doneIn(l)===l.n;return `<div class="row"><span class="bd">${l.i+1}</span><div class="mean">Level ${l.i+1}: ${NM[l.i]}<br><small>${doneIn(l)} dari ${l.n} pelajaran${ok&&S.lc[l.i]?', selesai '+fd(S.lc[l.i],'short'):''}</small></div>${ok?`<button class="btn" style="padding:10px 18px;font-size:14px" onclick="cert(${l.i})">🎓 Lihat</button>`:edLock(l.i)?'<small>🔒 Premium</small>':'<small>🔒</small>'}</div>`}).join('')}${PRO?'':wall()}`,'Hadiah','hadiah');
+  ${S.name?'':'<p class="fb no">Isi namamu di menu Profil supaya tercetak di sertifikat.</p>'}
+  ${LV.map(l=>{const ok=doneIn(l)===l.n;return `<div class="row"><span class="bd">${l.i+1}</span><div class="mean">Level ${l.i+1}: ${NM[l.i]}<br><small>${doneIn(l)} dari ${l.n} pelajaran${ok&&S.lc[l.i]?', selesai '+fd(S.lc[l.i],'short'):''}</small></div>${ok?`<button class="btn" style="padding:10px 18px;font-size:14px" onclick="cert(${l.i})">🎓 Lihat</button>`:edLock(l.i)?'<small>🔒 Premium</small>':'<small>🔒</small>'}</div>`}).join('')}${up()}`,'Hadiah','hadiah');
 }
 async function cert(i){
-  if(!S.name){msg('Isi namamu dulu di menu Rapor');rapor();return}
+  if(!S.name){msg('Isi namamu dulu di menu Profil');profil();return}
   const l=LV[i];if(doneIn(l)!==l.n)return;
   try{await Promise.all([document.fonts.load('80px "Amiri Quran"','شهادة'),document.fonts.load('800 40px "Plus Jakarta Sans"')])}catch(e){}
   const Wd=1600,Ht=1130,c=document.createElement('canvas');c.width=Wd;c.height=Ht;const x=c.getContext('2d'),sans='"Plus Jakarta Sans",system-ui,sans-serif';
@@ -581,7 +614,7 @@ function done(){
   <p class="mut" style="text-align:center">Streak kamu: ${streakNow()} hari</p>
   ${R.nb.length?`<div class="fb good" style="text-align:center"><b>Lencana baru!</b><br>${R.nb.map(b=>`<span style="font-size:36px" title="${b.n}">${b.e}</span>`).join(' ')}<br><small>${R.nb.map(b=>b.n).join(', ')}</small></div>`:''}
   ${R.nc.map(i=>`<button class="btn b" onclick="cert(${i})">🎓 Sertifikat Level ${i+1} sudah siap, lihat</button>`).join('')}
-  ${!PRO&&LV.length>CFG.freeLevels&&doneIn(LV[CFG.freeLevels-1])>=Math.ceil(LV[CFG.freeLevels-1].n*.8)?wall('Kamu sudah menamatkan Level 1! 🎉'):''}
+  ${!PRO&&LV.length>CFG.freeLevels&&doneIn(LV[CFG.freeLevels-1])>=Math.ceil(LV[CFG.freeLevels-1].n*.8)?up('Kamu sudah menamatkan Level 1! 🎉'):''}
   ${miss.length?`<h3 class="sh" style="font-size:20px">Perlu diulang</h3>${miss.map(r=>`<div class="row"><div class="ar mid">${A(r)}</div><div class="mean">${W[r][1]}</div></div>`).join('')}`:'<p style="text-align:center">Tidak ada kata yang salah. Mantap!</p>'}
   ${cur>=0&&(cur+1)*10<W.length&&lvOf((cur+1)*10)===lvOf(cur*10)?`<button class="btn b" onclick="study(${cur+1})">Pelajaran berikutnya</button>`:''}
   <button class="btn b ghost" onclick="startQuiz(${cur})">Ulangi kuis</button>

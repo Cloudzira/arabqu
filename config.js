@@ -1,6 +1,7 @@
 /* ===== PENGATURAN EDISI ArabQu =====
    Satu aplikasi, dua edisi: GRATIS (hanya Level 1) dan PREMIUM (semua level).
    Premium dibuka dengan kode akses. Pembeli menerima tautan:  https://DOMAIN-KAMU/?akses=KODE
+   (atau menempel kode / tautan itu di tab Profil).
    Aplikasi menyimpan hanya hash (SHA-256) kode, bukan kodenya. */
 window.ARABQU_CFG={
   freeLevels:1,                                   // jumlah level yang gratis
