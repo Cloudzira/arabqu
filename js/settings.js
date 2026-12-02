@@ -25,8 +25,8 @@ const NM = [
   'Mahir',
   'Ahli',
   'Pakar',
-  'Langka',
-  'Sangat langka',
+  'cendekia',
+  'Mumtaz',
 ];
 
 // Jumlah pilihan jawaban di kuis untuk tiap level (makin tinggi, makin banyak).
