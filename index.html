@@ -12,8 +12,10 @@
 <meta name="twitter:card" content="summary">
 <link rel="manifest" href="manifest.json">
 <script src="config.js"></script>
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="favicon.ico?v=8" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=8">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=8">
+<link rel="apple-touch-icon" href="icon-180.png?v=8">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Amiri+Quran&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('arabqu-theme');if(!t&&matchMedia('(prefers-color-scheme:dark)').matches)t='dark';document.documentElement.dataset.theme=t||'light'}catch(e){}</script>
 <style>
@@ -97,6 +99,10 @@ html.nosnd .spk{display:none!important}
 .bgi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 10px;text-align:center}
 .bgi .e{font-size:38px;line-height:1.3}.bgi b{display:block;font-size:14px}.bgi small{display:block;font-size:12px}
 .bgi.off{opacity:.5;filter:grayscale(1)}
+.upd{position:fixed;inset:0;z-index:70;background:rgba(20,10,50,.6);display:flex;align-items:center;justify-content:center;padding:20px;animation:updf .25s ease}
+.upd .win{width:min(92vw,380px);padding:24px 22px 20px}.upd .ue{font-size:46px;line-height:1;margin-bottom:6px}
+.upd h3{font-size:20px;margin:0 0 6px;color:var(--ink)}.upd p{margin:0 0 16px;color:var(--mut);font-size:14.5px;line-height:1.5}
+.upd .btn{width:100%;margin-top:8px}@keyframes updf{from{opacity:0}to{opacity:1}}
 .ov{position:fixed;inset:0;z-index:60;background:rgba(20,10,50,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}
 .ov img{max-width:min(96vw,900px);max-height:68vh;border-radius:12px;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.4)}
 .ov .btn{text-decoration:none}
@@ -660,7 +666,25 @@ function done(){
   if(st===3||R.nb.length||R.nc.length)confetti();
 }
 
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* Pemberitahuan pembaruan: versi baru menunggu di service worker, lalu muncul popup saat aplikasi dibuka. */
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
+  let shown=false,accepted=false;
+  const ask=w=>{
+    if(shown)return;shown=true;
+    const o=document.createElement('div');o.className='upd';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+    o.innerHTML=`<div class="win"><div class="ue">${KID()?'🎈':'✨'}</div><h3>Pembaruan tersedia</h3><p>Ada versi baru ArabQu dengan perbaikan dan fitur terbaru. Progres belajarmu tetap aman.</p><button class="btn b" id="updGo">Perbarui sekarang</button><button class="btn b ghost" id="updLater">Nanti saja</button></div>`;
+    document.body.appendChild(o);
+    $('updLater').onclick=()=>o.remove();
+    $('updGo').onclick=()=>{accepted=true;$('updGo').textContent='Memperbarui…';w.postMessage({type:'SKIP_WAITING'});setTimeout(()=>location.reload(),2500)};
+  };
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(accepted)location.reload()});
+  navigator.serviceWorker.register('sw.js').then(reg=>{
+    if(reg.waiting&&navigator.serviceWorker.controller)ask(reg.waiting);
+    reg.addEventListener('updatefound',()=>{const n=reg.installing;if(n)n.addEventListener('statechange',()=>{if(n.state==='installed'&&navigator.serviceWorker.controller)ask(n)})});
+    reg.update().catch(()=>{});
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})});
+  }).catch(()=>{});
+}
 boot();
 </script>
 </body>
