@@ -16,7 +16,7 @@
  */
 
 // Nama/versi cache. Ganti angkanya setiap rilis.
-const V = 'arabqu-v1',
+const V = 'arabqu-v1.0',
   // Daftar file yang disimpan saat pertama kali dipasang (agar bisa offline).
   SHELL = [
     './',
