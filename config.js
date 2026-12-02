@@ -4,7 +4,7 @@
    Aplikasi menyimpan hanya hash (SHA-256) kode, bukan kodenya. */
 window.ARABQU_CFG={
   freeLevels:1,                                   // jumlah level yang gratis
-  buyUrl:'https://lynk.id/USERNAME_KAMU/SLUG_PRODUK',   // GANTI dengan tautan produk di Lynk.id
+  buyUrl:'https://lynk.id/kurniapedia/11xywlrl2lrk/checkout',   // tautan checkout produk di Lynk.id
   proHashes:[
     '365b8ba1c3b57f295648a10ff0c01c45467a4a5dbc7563b2413585cf42e48502'   // hash dari kode ARQ-P6ZX-5CNY
   ]
