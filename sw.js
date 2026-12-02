@@ -2,7 +2,7 @@
    File milik aplikasi (index.html, config.js, dll.) memakai "jaringan dulu": kode akses/hash baru di config.js
    langsung berlaku saat online, dan cache hanya dipakai saat offline. Kunci cache tanpa ?query,
    jadi tautan ?akses=KODE tidak pernah tersimpan di cache. */
-const V='arabqu-v8',SHELL=['./','index.html','manifest.json','config.js','icon-180.png','icon-192.png','icon-512.png','favicon-32.png','favicon.ico'];
+const V='arabqu-v9',SHELL=['./','index.html','manifest.json','config.js','icon-180.png','icon-192.png','icon-512.png','favicon-32.png','favicon.ico'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)))});
 /* Versi baru menunggu sampai pengguna menekan "Perbarui sekarang" di popup (pesan SKIP_WAITING). */
 self.addEventListener('message',e=>{if(e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting()});

@@ -16,8 +16,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=8">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=8">
 <link rel="apple-touch-icon" href="icon-180.png?v=8">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Amiri+Quran&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
-<script>try{var t=localStorage.getItem('arabqu-theme');if(!t&&matchMedia('(prefers-color-scheme:dark)').matches)t='dark';document.documentElement.dataset.theme=t||'light'}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Amiri+Quran&family=Fredoka:wght@500;600;700&family=Playfair+Display:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('arabqu-theme');document.documentElement.dataset.theme=t||'light'}catch(e){}</script>
 <style>
 :root{--bg1:#ebe6fa;--bg2:#f7f3fc;--paper:#fbf9f6;--card:#fff;--ink:#352b5e;--mut:#625c8a;--pri:#6f58cf;--on:#fff;--line:#e9e4f4;--gold:#e2b043;--ok:#2e9e5b;--bad:#d25a5a;--emc:#1b6e3e;--c1:#e9e3f8;--c2:#f9e0e0;--c3:#fbf0d0;--c4:#e0eafb;--h1:#e6e0f8;--h2:#d6ccf4;
 --s1:#7863cf;--s2:#6650c0;--sf:#fff;--son:#fff;--sonf:#5f48bd;--sb:transparent;--sh:0 6px 16px rgba(60,40,140,.2);--bsh:rgba(111,88,207,.26);
@@ -152,6 +152,16 @@ h1{font-size:26px}.tools{width:100%}.srch{flex:1 1 0;width:auto;min-width:0}}
 .srch.full{width:100%;margin:0 0 14px}
 .sec{margin-top:22px}.sec .sh{font-size:20px;margin-bottom:10px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* motivasi islami */
+.mot{background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--gold);border-radius:20px;padding:16px 20px 14px;margin:0 0 16px;box-shadow:0 6px 18px rgba(60,40,140,.08)}
+.mot .mh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.mot .mn{background:transparent;border:1.5px solid var(--line);color:var(--lk);border-radius:20px;padding:5px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.mot .lead{margin:0 0 6px;color:var(--mut);font-size:14px}
+.mot .mar{font-family:var(--fa);direction:rtl;unicode-bidi:isolate;font-size:30px;line-height:1.95;text-align:center;color:var(--ink);margin:4px 0}
+.mot .mtr{margin:2px 0 6px;text-align:center;font-style:italic;font-size:15px}
+.mot .msrc{text-align:center;font-size:12.5px;color:var(--mut);font-weight:700}
+[data-theme="anak"] .mot{border-radius:26px;border:2px solid #f6d08f;border-inline-start:6px solid var(--gold)}
+@media(max-width:560px){.mot .mar{font-size:26px}}
 </style>
 </head>
 <body>
@@ -268,7 +278,8 @@ function go(k){
   if(!W.length){setup();return}   /* data belum ada: sebelumnya menu Latihan/Kamus/Hadiah error diam-diam */
   try{({home:home,quiz:()=>startQuiz(-1),kamus:kamus,hadiah:hadiah,profil:profil})[k]()}catch(e){console.error(e);msg('Terjadi kendala, coba lagi')}
 }
-function show(h,t,k){$('c').innerHTML=h;$('ttl').textContent=t;setNav(k);scrollTo(0,0);hydrate()}
+function show(h,t,k){$('c').innerHTML=h;$('ttl').textContent=t;$('dt').style.display=t==='Beranda'?'':'none';   /* tanggal hanya tampil di tab Beranda */
+  setNav(k);scrollTo(0,0);hydrate()}
 
 
 /* ===== HURUF MUSHAF MADINAH (QCF v4) =====
@@ -454,7 +465,7 @@ function home(){
     ${S.name?'':`<p class="mut"><a href="#" onclick="profil();return false"><b>Isi namamu di Profil</b></a> agar tercetak di sertifikat.</p>`}
     <button class="btn" onclick="${next>=0?`study(${next})`:'startQuiz(-1)'}">${ic('play')} Mulai belajar hari ini</button></div>
     <div class="win"><span class="pill">Kata hari ini</span><div class="ar">${A(wi)}</div><b>${k[1]}</b><br><small>muncul ${k[2]} kali</small><br>${spk(wi)}</div></div>
-  <div class="st">${card('c1','#7f6bd6','book','Kata dikenal',kw,'dari '+W.length+' kata')}${card('c2','#e0707f','cal','Hari konsisten',streakNow(),streakNow()?'Pertahankan!':'Mulai dari hari ini')}${card('c3','#d9962a','check','Pelajaran selesai',dk.length,'dari '+Math.ceil(W.length/10))}${card('c4','#5f8be0','moon','Cakupan Al-Qur’an',pct+'%','teks yang kamu kenali')}</div>
+  ${mot()}<div class="st">${card('c1','#7f6bd6','book','Kata dikenal',kw,'dari '+W.length+' kata')}${card('c2','#e0707f','cal','Hari konsisten',streakNow(),streakNow()?'Pertahankan!':'Mulai dari hari ini')}${card('c3','#d9962a','check','Pelajaran selesai',dk.length,'dari '+Math.ceil(W.length/10))}${card('c4','#5f8be0','moon','Cakupan Al-Qur’an',pct+'%','teks yang kamu kenali')}</div>
   <div class="eb">Jalur belajar</div><h3 class="sh">Naik level, kenali seluruh kata.</h3>
   <div class="lvs">${LV.map(l=>`<button class="lv ${open(l.i)?'':'lock'}" onclick="lvl(${l.i})"><span class="bd">${open(l.i)?l.i+1:'🔒'}</span><span class="g"><b>${NM[l.i]}</b><small>${edLock(l.i)?'Premium · ':''}kata ke-${l.s+1} sampai ${l.e}</small><div class="bar"><i style="width:${doneIn(l)/l.n*100}%"></i></div></span><small>${doneIn(l)}/${l.n}</small></button>`).join('')}</div>${up()}`,'Beranda','home');
 }
@@ -526,6 +537,74 @@ function profil(){
 }
 
 
+/* ===== MOTIVASI ISLAMI =====
+   Pesan singkat (ayat Al-Qur’an & hadits) yang menyesuaikan waktu, level, dan keadaan belajar.
+   Format: [jenis, teks Arab, terjemah, sumber, "tag tag ..."]
+   Tag keadaan: start back hard win streak lvl kata | khusus: ramadan jumat | waktu: subuh pagi siang sore malam
+   Tambah kutipan baru cukup dengan menambah satu baris di daftar MQ. */
+const MQ=[
+["q","اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ","Bacalah dengan (menyebut) nama Tuhanmu yang menciptakan.","QS. Al-‘Alaq: 1","start pagi kata"],
+["q","وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِنْ مُدَّكِرٍ","Dan sungguh, telah Kami mudahkan Al-Qur’an untuk peringatan, maka adakah orang yang mau mengambil pelajaran?","QS. Al-Qamar: 17","start hard kata"],
+["q","وَقُلْ رَبِّ زِدْنِي عِلْمًا","Dan katakanlah: ‘Ya Tuhanku, tambahkanlah ilmu kepadaku.’","QS. Thaha: 114","streak lvl kata pagi"],
+["q","فَإِنَّ مَعَ الْعُسْرِ يُسْرًا إِنَّ مَعَ الْعُسْرِ يُسْرًا","Maka sesungguhnya bersama kesulitan ada kemudahan. Sesungguhnya bersama kesulitan ada kemudahan.","QS. Al-Insyirah: 5–6","hard back"],
+["q","لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا","Allah tidak membebani seseorang melainkan sesuai dengan kesanggupannya.","QS. Al-Baqarah: 286","hard lvl"],
+["q","أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ","Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram.","QS. Ar-Ra‘d: 28","malam sore"],
+["q","وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا","Dan orang-orang yang bersungguh-sungguh (mencari keridaan) Kami, benar-benar akan Kami tunjukkan kepada mereka jalan-jalan Kami.","QS. Al-‘Ankabut: 69","streak lvl back"],
+["q","لَئِنْ شَكَرْتُمْ لَأَزِيدَنَّكُمْ","Sungguh, jika kamu bersyukur, niscaya Aku akan menambah (nikmat) kepadamu.","QS. Ibrahim: 7","win sore"],
+["q","هَلْ يَسْتَوِي الَّذِينَ يَعْلَمُونَ وَالَّذِينَ لَا يَعْلَمُونَ","Apakah sama orang-orang yang mengetahui dengan orang-orang yang tidak mengetahui?","QS. Az-Zumar: 9","pagi siang kata"],
+["q","يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنْكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ","Allah akan mengangkat derajat orang-orang yang beriman di antaramu dan orang-orang yang diberi ilmu beberapa derajat.","QS. Al-Mujadilah: 11","win lvl"],
+["q","إِنَّ قُرْآنَ الْفَجْرِ كَانَ مَشْهُودًا","Sungguh, bacaan (Al-Qur’an) saat fajar itu disaksikan (oleh malaikat).","QS. Al-Isra’: 78","subuh"],
+["q","وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا","Dan bacalah Al-Qur’an itu dengan perlahan-lahan.","QS. Al-Muzzammil: 4","malam subuh kata"],
+["q","شَهْرُ رَمَضَانَ الَّذِي أُنْزِلَ فِيهِ الْقُرْآنُ","Bulan Ramadan adalah (bulan) yang di dalamnya diturunkan Al-Qur’an.","QS. Al-Baqarah: 185","ramadan"],
+["q","وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنْتُمُ الْأَعْلَوْنَ إِنْ كُنْتُمْ مُؤْمِنِينَ","Janganlah kamu (merasa) lemah dan janganlah (pula) bersedih hati, padahal kamulah orang-orang yang paling tinggi (derajatnya), jika kamu orang-orang beriman.","QS. Ali ‘Imran: 139","back hard"],
+["q","فَاذْكُرُونِي أَذْكُرْكُمْ","Maka ingatlah kepada-Ku, Aku pun akan ingat kepadamu.","QS. Al-Baqarah: 152","malam sore"],
+["q","وَمَنْ يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ","Dan barang siapa bertawakal kepada Allah, niscaya Allah akan mencukupkan (keperluan)nya.","QS. Ath-Thalaq: 3","start hard siang"],
+["q","وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَى","Dan sungguh, kelak Tuhanmu pasti memberikan karunia-Nya kepadamu sehingga engkau menjadi puas.","QS. Ad-Duha: 5","sore hard"],
+["q","وَالْعَصْرِ إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ","Demi masa. Sungguh, manusia berada dalam kerugian, kecuali orang-orang yang beriman dan mengerjakan kebajikan serta saling menasihati untuk kebenaran dan saling menasihati untuk kesabaran.","QS. Al-‘Ashr: 1–3","sore siang"],
+["h","خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ","Sebaik-baik kalian adalah orang yang belajar Al-Qur’an dan mengajarkannya.","HR. Bukhari","start streak win siang kata"],
+["h","مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ","Barang siapa menempuh jalan untuk mencari ilmu, Allah mudahkan baginya jalan menuju surga.","HR. Muslim","start lvl pagi siang"],
+["h","أَحَبُّ الْأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ","Amalan yang paling dicintai Allah adalah yang paling terus-menerus (dikerjakan), meskipun sedikit.","HR. Bukhari & Muslim","streak back pagi malam"],
+["h","وَالَّذِي يَقْرَأُ الْقُرْآنَ وَيَتَتَعْتَعُ فِيهِ وَهُوَ عَلَيْهِ شَاقٌّ لَهُ أَجْرَانِ","Orang yang membaca Al-Qur’an dengan terbata-bata dan merasa berat, baginya dua pahala.","HR. Bukhari & Muslim","hard lvl back"],
+["h","مَنْ قَرَأَ حَرْفًا مِنْ كِتَابِ اللَّهِ فَلَهُ بِهِ حَسَنَةٌ وَالْحَسَنَةُ بِعَشْرِ أَمْثَالِهَا","Barang siapa membaca satu huruf dari Kitab Allah, baginya satu kebaikan, dan satu kebaikan dibalas sepuluh kali lipatnya.","HR. Tirmidzi","kata start pagi siang"],
+["h","اقْرَءُوا الْقُرْآنَ فَإِنَّهُ يَأْتِي يَوْمَ الْقِيَامَةِ شَفِيعًا لِأَصْحَابِهِ","Bacalah Al-Qur’an, karena ia akan datang pada hari kiamat sebagai pemberi syafaat bagi pembacanya.","HR. Muslim","jumat malam ramadan"],
+["h","إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ","Sesungguhnya setiap amal tergantung pada niatnya.","HR. Bukhari & Muslim","start subuh"],
+["h","اللَّهُمَّ بَارِكْ لِأُمَّتِي فِي بُكُورِهَا","Ya Allah, berkahilah umatku pada waktu paginya.","HR. Abu Dawud & Tirmidzi","subuh pagi"],
+["h","خَيْرُ يَوْمٍ طَلَعَتْ عَلَيْهِ الشَّمْسُ يَوْمُ الْجُمُعَةِ","Sebaik-baik hari yang matahari terbit padanya adalah hari Jumat.","HR. Muslim","jumat"],
+["h","احْرِصْ عَلَى مَا يَنْفَعُكَ وَاسْتَعِنْ بِاللَّهِ وَلَا تَعْجَزْ","Bersemangatlah atas hal yang bermanfaat bagimu, mohonlah pertolongan Allah, dan jangan merasa lemah.","HR. Muslim","back start siang"],
+["h","إِنَّ الدِّينَ يُسْرٌ","Sesungguhnya agama (Islam) itu mudah.","HR. Bukhari","hard malam sore"],
+["h","مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ","Barang siapa menunjukkan kepada kebaikan, baginya pahala seperti pahala orang yang mengerjakannya.","HR. Muslim","win"]
+];
+const TL={subuh:'Subuh',pagi:'Pagi',siang:'Siang',sore:'Sore',malam:'Malam'};
+let MOT_OFF=0;
+function hijriM(){return HM.indexOf(hijri().split(' ')[1])+1}   /* nomor bulan hijriyah (9 = Ramadan) */
+function motCtx(){
+  const now=new Date(),h=now.getHours(),tm=h>=4&&h<6?'subuh':h>=6&&h<11?'pagi':h>=11&&h<15?'siang':h>=15&&h<18?'sore':'malam';
+  const k=KID(),td=day(now),n=S.name?', '+S.name.trim().split(/\s+/)[0]:'',dk=Object.keys(S.done).length,s=streakNow();
+  const ul=LV.filter((_,i)=>open(i)),top=ul.length?ul[ul.length-1].i:0;
+  let st=tm,lead='';
+  if(Object.values(S.lc||{}).includes(td)){st='win';lead=k?`Hore${n}, satu level selesai! Alhamdulillah ya 🎉`:`Alhamdulillah${n}, satu level sudah kamu selesaikan. Syukuri, lalu lanjutkan.`}
+  else if(S.last&&S.last!==td&&S.last!==yest()){st='back';lead=k?`Yey, kamu kembali${n}! Yuk belajar lagi pelan-pelan.`:`Selamat datang kembali${n}. Jeda itu wajar; yang terpenting kamu mau memulai lagi.`}
+  else if(S.lq!=null&&S.lq<60&&(S.last===td||S.last===yest())){st='hard';lead=k?`Tidak apa-apa salah${n}. Salah itu cara kita jadi pintar!`:`Hasil latihan terakhir belum sesuai harapan. Itu bagian dari proses belajar${n}.`}
+  else if(dk===0){st='start';lead=k?`Ayo mulai petualangan membaca Al-Qur’an${n}! 🌟`:`Langkah pertama memang terasa paling berat. Mulailah dengan niat yang baik${n}.`}
+  else if(hijriM()===9){st='ramadan';lead=k?`Ramadan datang! Yuk makin semangat belajar Al-Qur’an 🌙`:`Bulan Ramadan, waktu terbaik untuk dekat dengan Al-Qur’an${n}.`}
+  else if(now.getDay()===5){st='jumat';lead=k?`Hari Jumat! Satu pelajaran kecil hari ini ya 🕌`:`Jumat yang penuh berkah. Selipkan satu pelajaran kecil hari ini${n}.`}
+  else if(s>=3){st='streak';lead=k?`${s} hari beruntun, hebat${n}! 🔥`:`${s} hari beruntun${n}. Pertahankan, sedikit tetapi rutin.`}
+  else if(top>=2){st='lvl';lead=k?`Kamu sudah sampai Level ${top+1}${n}! 🚀`:`Kamu sedang di Level ${top+1}: ${NM[top]}. Naik level adalah buah kesabaran${n}.`}
+  else{lead={subuh:'Subuh yang tenang, awal hari yang penuh berkah.',pagi:'Pagi yang baik untuk menambah ilmu.',siang:'Di sela aktivitas, satu pelajaran kecil sudah cukup.',sore:'Sore hari, tutup harimu dengan kebaikan.',malam:'Malam yang tenang, cocok untuk mengulang kata yang sudah dipelajari.'}[tm];
+    if(k)lead={subuh:'Selamat Subuh! Semangat pagi ya 🌅',pagi:'Selamat pagi! Yuk belajar kata baru ☀️',siang:'Siang-siang belajar sebentar yuk 🌤️',sore:'Sore yang ceria! Satu pelajaran lagi? 🌇',malam:'Malam yang tenang, yuk ulang kata-kata tadi 🌙'}[tm]}
+  const has=(m,t)=>m[4].split(' ').includes(t);
+  const both=MQ.filter(m=>has(m,st)&&has(m,tm)),one=MQ.filter(m=>has(m,st)&&!has(m,tm)),tmo=MQ.filter(m=>has(m,tm)&&!has(m,st));
+  const list=[...both,...one,...tmo];const L=list.length?list:MQ;
+  const m=L[(Math.floor(Date.now()/864e5)+MOT_OFF)%L.length];
+  return{m:m,tm:tm,lead:lead};
+}
+function mot(){
+  const c=motCtx(),m=c.m;
+  return `<div class="mot" id="mot"><div class="mh"><span class="pill">${KID()?'Semangat':'Motivasi Islami'} · ${TL[c.tm]}</span><button type="button" class="mn" onclick="motNext()" aria-label="Tampilkan motivasi lainnya">↻ Lainnya</button></div>
+  <p class="lead">${c.lead}</p><div class="mar">${m[1]}</div><p class="mtr">“${m[2]}”</p><div class="msrc">${m[0]==='q'?'📖':'🌿'} ${m[3]}</div></div>`;
+}
+function motNext(){MOT_OFF++;const e=$('mot');if(e)e.outerHTML=mot()}
+
 /* ===== HADIAH & SERTIFIKAT ===== */
 const BD=[
 {id:'a1',e:'🌱',n:'Langkah Pertama',d:'Selesaikan 1 pelajaran',f:s=>s.les>=1},
@@ -574,33 +653,76 @@ function hadiah(){
 async function cert(i){
   if(!S.name){msg('Isi namamu dulu di menu Profil');profil();return}
   const l=LV[i];if(doneIn(l)!==l.n)return;
-  try{await Promise.all([document.fonts.load('80px "Amiri Quran"','شهادة'),document.fonts.load('800 40px "Plus Jakarta Sans"')])}catch(e){}
-  const Wd=1600,Ht=1130,c=document.createElement('canvas');c.width=Wd;c.height=Ht;const x=c.getContext('2d'),sans='"Plus Jakarta Sans",system-ui,sans-serif';
-  const g=x.createLinearGradient(0,0,Wd,Ht);g.addColorStop(0,'#fffaf0');g.addColorStop(1,'#efe9ff');x.fillStyle=g;x.fillRect(0,0,Wd,Ht);
-  x.strokeStyle='#6c52cc';x.lineWidth=18;x.strokeRect(40,40,Wd-80,Ht-80);
-  x.strokeStyle='#e0a82a';x.lineWidth=5;x.strokeRect(75,75,Wd-150,Ht-150);
-  [[75,75],[Wd-75,75],[75,Ht-75],[Wd-75,Ht-75]].forEach(q=>{x.fillStyle='#e0a82a';x.beginPath();x.arc(q[0],q[1],17,0,7);x.fill();x.fillStyle='#6c52cc';x.beginPath();x.arc(q[0],q[1],7,0,7);x.fill()});
+  const SF='"Playfair Display",Georgia,"Times New Roman",serif',CG='"Cormorant Garamond",Georgia,"Times New Roman",serif',SC='"Great Vibes","Playfair Display",Georgia,serif',AR='"Amiri Quran",Amiri,"Scheherazade New",serif';
+  try{await Promise.race([Promise.all([document.fonts.load('80px "Amiri Quran"','شهادة بسم الله'),document.fonts.load('700 40px "Playfair Display"'),document.fonts.load('600 30px "Cormorant Garamond"'),document.fonts.load('italic 600 30px "Cormorant Garamond"'),document.fonts.load('100px "Great Vibes"',S.name)]),new Promise(r=>setTimeout(r,4000))])}catch(e){}
+  const Wd=1600,Ht=1130,cx=Wd/2,c=document.createElement('canvas');c.width=Wd;c.height=Ht;const x=c.getContext('2d');
+  const INK='#1f1650',PUR='#4b3a9e',MUT='#6d6890',DG='#9a7420',DEEP='#2a1e66';
+  const gold=(x0,y0,x1,y1)=>{const g=x.createLinearGradient(x0,y0,x1,y1);[[0,'#8c6a1f'],[.22,'#d9b04a'],[.45,'#fff0b0'],[.62,'#d4a63c'],[.85,'#a47a22'],[1,'#7a5a16']].forEach(s=>g.addColorStop(s[0],s[1]));return g};
+  const star=(px,py,r,rot)=>{x.beginPath();for(let j=0;j<16;j++){const a=rot+j*Math.PI/8,rr=j%2?r*.62:r;x[j?'lineTo':'moveTo'](px+Math.cos(a)*rr,py+Math.sin(a)*rr)}x.closePath()};
+  const ls=(v)=>{if('letterSpacing' in x)x.letterSpacing=v+'px'};
+  const fit=(t,wt,sz,maxW,fam)=>{do{x.font=`${wt} ${sz}px ${fam}`;sz-=2}while(x.measureText(t).width>maxW&&sz>16)};
   x.textAlign='center';x.textBaseline='alphabetic';
-  const fit=(t,wt,sz,maxW,fam)=>{do{x.font=`${wt} ${sz}px ${fam||sans}`;sz-=2}while(x.measureText(t).width>maxW&&sz>16)};
-  x.fillStyle='#6c52cc';x.font='400 120px "Amiri Quran",serif';x.fillText('شهادة تقدير',Wd/2,230);
-  x.font=`800 44px ${sans}`;if('letterSpacing' in x)x.letterSpacing='8px';x.fillText('SERTIFIKAT PENCAPAIAN',Wd/2,310);if('letterSpacing' in x)x.letterSpacing='0px';
-  x.fillStyle='#6b6590';x.font=`500 30px ${sans}`;x.fillText('Dengan bangga diberikan kepada',Wd/2,395);
-  x.fillStyle='#241a4d';fit(S.name,800,100,Wd-340);x.fillText(S.name,Wd/2,520);
-  x.strokeStyle='#e0a82a';x.lineWidth=4;x.beginPath();x.moveTo(380,550);x.lineTo(Wd-380,550);x.stroke();
-  x.fillStyle='#6b6590';x.font=`500 30px ${sans}`;x.fillText('yang telah menyelesaikan seluruh pelajaran',Wd/2,625);
-  x.fillStyle='#6c52cc';fit(`Level ${i+1}: ${NM[i]}`,800,70,Wd-300);x.fillText(`Level ${i+1}: ${NM[i]}`,Wd/2,715);
+  /* latar: bingkai indigo + kertas gading */
+  let g=x.createLinearGradient(0,0,Wd,Ht);g.addColorStop(0,'#2a1e66');g.addColorStop(1,'#150f3a');x.fillStyle=g;x.fillRect(0,0,Wd,Ht);
+  x.strokeStyle=gold(0,0,Wd,Ht);x.lineWidth=3;x.strokeRect(16,16,Wd-32,Ht-32);
+  const P=40;g=x.createRadialGradient(cx,Ht/2,120,cx,Ht/2,Wd*.62);g.addColorStop(0,'#fffdf6');g.addColorStop(1,'#f2e9d2');x.fillStyle=g;x.fillRect(P,P,Wd-2*P,Ht-2*P);
+  /* pola geometris Islami (khatam) yang sangat halus */
+  x.save();x.beginPath();x.rect(P,P,Wd-2*P,Ht-2*P);x.clip();x.strokeStyle='rgba(176,138,48,.13)';x.lineWidth=1.6;
+  for(let gx=P;gx<Wd;gx+=110)for(let gy=P;gy<Ht;gy+=110){star(gx,gy,36,0);x.stroke();x.beginPath();x.arc(gx+55,gy+55,9,0,7);x.stroke()}
+  x.restore();
+  /* bingkai emas berlapis */
+  x.strokeStyle=gold(0,0,Wd,Ht);x.lineWidth=7;x.strokeRect(P+14,P+14,Wd-2*P-28,Ht-2*P-28);
+  x.lineWidth=2;x.strokeRect(P+30,P+30,Wd-2*P-60,Ht-2*P-60);
+  x.strokeStyle=DEEP;x.lineWidth=1.5;x.strokeRect(P+38,P+38,Wd-2*P-76,Ht-2*P-76);
+  /* ornamen sudut */
+  [[P+22,P+22],[Wd-P-22,P+22],[Wd-P-22,Ht-P-22],[P+22,Ht-P-22]].forEach(q=>{
+    x.fillStyle='#fbf5e4';x.beginPath();x.arc(q[0],q[1],50,0,7);x.fill();
+    x.strokeStyle=gold(q[0]-50,q[1]-50,q[0]+50,q[1]+50);x.lineWidth=4;x.beginPath();x.arc(q[0],q[1],50,0,7);x.stroke();
+    x.lineWidth=1.5;x.beginPath();x.arc(q[0],q[1],43,0,7);x.stroke();
+    x.fillStyle=gold(q[0]-36,q[1]-36,q[0]+36,q[1]+36);star(q[0],q[1],36,0);x.fill();
+    x.fillStyle=DEEP;star(q[0],q[1],22,Math.PI/8);x.fill();
+    x.fillStyle=gold(q[0]-9,q[1]-9,q[0]+9,q[1]+9);x.beginPath();x.arc(q[0],q[1],8,0,7);x.fill()});
+  /* kepala: basmalah, judul Arab, judul Latin */
+  x.fillStyle=gold(cx-300,0,cx+300,0);x.font=`400 52px ${AR}`;x.fillText('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',cx,165);
+  x.fillStyle=INK;x.font=`400 112px ${AR}`;x.fillText('شهادة تقدير',cx,290);
+  x.fillStyle=DG;x.font=`700 36px ${SF}`;ls(14);x.fillText('SERTIFIKAT PENCAPAIAN',cx+7,355);ls(0);
+  x.strokeStyle=gold(cx-280,0,cx+280,0);x.lineWidth=2.5;[[cx-290,cx-34],[cx+34,cx+290]].forEach(a=>{x.beginPath();x.moveTo(a[0],392);x.lineTo(a[1],392);x.stroke()});
+  x.fillStyle=gold(cx-14,378,cx+14,406);star(cx,392,15,Math.PI/8);x.fill();
+  /* penerima */
+  x.fillStyle=MUT;x.font=`italic 600 34px ${CG}`;x.fillText('Dengan bangga diberikan kepada',cx,452);
+  x.fillStyle=INK;fit(S.name,'400',150,Wd-440,SC);x.fillText(S.name,cx,575);
+  g=x.createLinearGradient(330,0,Wd-330,0);g.addColorStop(0,'rgba(201,154,46,0)');g.addColorStop(.2,'#c99a2e');g.addColorStop(.5,'#f0d27a');g.addColorStop(.8,'#c99a2e');g.addColorStop(1,'rgba(201,154,46,0)');
+  x.strokeStyle=g;x.lineWidth=3;x.beginPath();x.moveTo(330,606);x.lineTo(Wd-330,606);x.stroke();
+  x.fillStyle=MUT;x.font=`600 34px ${CG}`;x.fillText('yang telah menamatkan seluruh pelajaran pada',cx,664);
+  x.fillStyle=PUR;const lt=`Level ${i+1}: ${NM[i]}`;fit(lt,'800',68,Wd-360,SF);x.fillText(lt,cx,748);
   let cnt=0;for(let r=l.s;r<l.e;r++)cnt+=W[r][2];const pct=(cnt/TOT*100).toFixed(1).replace('.',',');
   const t2=`dan mengenal ${(l.e-l.s).toLocaleString('id-ID')} kata Al-Qur’an (peringkat ${l.s+1} sampai ${l.e}) yang mencakup ${pct}% teks Al-Qur’an.`;
-  x.fillStyle='#241a4d';fit(t2,500,30,Wd-280);x.fillText(t2,Wd/2,790);
-  const dt=new Date((S.lc[i]||day(new Date()))+'T12:00:00');
-  x.fillStyle='#6b6590';x.font=`500 28px ${sans}`;
-  x.fillText(dt.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+'  •  '+hijri(dt),Wd/2,870);
-  x.font=`800 40px ${sans}`;const tw=x.measureText('ArabQu').width,ls=60,gx=Wd/2-(ls+16+tw)/2;
-  try{x.save();x.translate(gx,940);x.scale(ls/684,ls/684);x.translate(-169,-136);const lg=x.createLinearGradient(0,154,0,799);lg.addColorStop(0,'#a495e8');lg.addColorStop(1,'#6c52cc');x.fillStyle=lg;x.fill(new Path2D(LOGO_D),'evenodd');x.restore()}catch(e){}
-  x.fillStyle='#6c52cc';x.textAlign='left';x.fillText('ArabQu',gx+ls+16,985);x.textAlign='center';
-  x.fillStyle='#6b6590';x.font=`500 24px ${sans}`;x.fillText('Belajar seluruh kata Al-Qur’an  •  kurniapedia.my.id',Wd/2,1025);
-  x.fillStyle='#e0a82a';x.beginPath();x.arc(1330,930,78,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(1330,930,64,0,7);x.fill();
-  x.fillStyle='#e0a82a';x.font=`800 78px ${sans}`;x.textBaseline='middle';x.fillText('★',1330,936);
+  x.fillStyle=INK;fit(t2,'600',33,Wd-340,CG);x.fillText(t2,cx,798);
+  /* kiri: tanggal terbit */
+  const dt=new Date((S.lc[i]||day(new Date()))+'T12:00:00'),lx=335;
+  x.strokeStyle=gold(lx-150,0,lx+150,0);x.lineWidth=2;x.beginPath();x.moveTo(lx-150,900);x.lineTo(lx+150,900);x.stroke();
+  x.fillStyle=DG;x.font=`700 18px ${SF}`;ls(6);x.fillText('DITERBITKAN',lx+3,935);ls(0);
+  x.fillStyle=INK;fit(dt.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}),'600',34,330,CG);x.fillText(dt.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}),lx,975);
+  x.fillStyle=MUT;fit(hijri(dt),'italic 600',28,330,CG);x.fillText(hijri(dt),lx,1011);
+  /* kanan: tanda tangan merek */
+  const rx=Wd-335;
+  x.fillStyle=PUR;x.font=`400 72px ${SC}`;x.fillText('ArabQu',rx,955);
+  x.strokeStyle=gold(rx-150,0,rx+150,0);x.lineWidth=2;x.beginPath();x.moveTo(rx-150,972);x.lineTo(rx+150,972);x.stroke();
+  x.fillStyle=DG;x.font=`700 18px ${SF}`;ls(6);x.fillText('KURNIAPEDIA',rx+3,1002);ls(0);
+  x.fillStyle=MUT;x.font=`italic 600 24px ${CG}`;x.fillText('kurniapedia.my.id',rx,1032);
+  /* segel emas di tengah bawah */
+  const sx=cx,sy=926;
+  x.fillStyle=gold(sx-100,sy-100,sx+100,sy+100);x.beginPath();
+  for(let k=0;k<64;k++){const a=k/64*Math.PI*2,r=k%2?90:99;x[k?'lineTo':'moveTo'](sx+Math.cos(a)*r,sy+Math.sin(a)*r)}x.closePath();x.fill();
+  x.fillStyle=DEEP;x.beginPath();x.arc(sx,sy,80,0,7);x.fill();
+  x.strokeStyle='#f3d98a';x.lineWidth=2.5;x.beginPath();x.arc(sx,sy,72,0,7);x.stroke();
+  const lsz=76;
+  try{x.save();x.translate(sx-lsz/2,sy-62);x.scale(lsz/684,lsz/684);x.translate(-169,-136);const lg=x.createLinearGradient(0,154,0,799);lg.addColorStop(0,'#fff0b0');lg.addColorStop(1,'#d4a63c');x.fillStyle=lg;x.fill(new Path2D(LOGO_D),'evenodd');x.restore()}catch(e){}
+  x.fillStyle='#f3d98a';x.font=`700 17px ${SF}`;ls(5);x.fillText('LEVEL '+(i+1),sx+2,sy+57);ls(0);
+  /* nomor sertifikat */
+  let hs=0;for(const ch of S.name+'|'+i+'|'+(S.lc[i]||''))hs=(hs*31+ch.charCodeAt(0))>>>0;
+  const no='No. AQ-'+String(i+1).padStart(2,'0')+'-'+(S.lc[i]||day(new Date())).replace(/-/g,'')+'-'+hs.toString(36).toUpperCase().padStart(4,'0').slice(0,4);
+  x.fillStyle=DG;x.font=`600 17px ${SF}`;ls(4);x.fillText(no,cx+2,1042);ls(0);
   const url=c.toDataURL('image/png'),fn=('Sertifikat-ArabQu-Level-'+(i+1)+'-'+S.name).replace(/[^\w\-]+/g,'_')+'.png';
   const o=document.createElement('div');o.className='ov';
   o.innerHTML=`<img alt="Sertifikat ArabQu Level ${i+1}" src="${url}"><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="btn" href="${url}" download="${fn}">Unduh gambar</a><button class="btn ghost" style="background:#fff" onclick="this.closest('.ov').remove()">Tutup</button></div>`;
@@ -651,9 +773,10 @@ function done(){
   const after=LV.filter((_,i)=>open(i)).length,t=day(new Date());
   if(S.last!==t){S.streak=(S.last===yest())?S.streak+1:1;S.last=t}
   S.bs=Math.max(S.bs||0,S.streak);
-  gain+=20;S.xp+=gain;const R=sync();save();
+  gain+=20;S.xp+=gain;S.lq=Math.round((total-miss.length)/total*100);const R=sync();save();
   show(`<div class="stars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div>
   <h3 class="sh" style="text-align:center">Kuis selesai, +${gain} XP</h3>
+  ${mot()}
   ${after>before?`<p class="fb good" style="text-align:center"><b>Level ${after} terbuka!</b> ${NM[after-1]}</p>`:''}
   <p class="mut" style="text-align:center">Streak kamu: ${streakNow()} hari</p>
   ${R.nb.length?`<div class="fb good" style="text-align:center"><b>Lencana baru!</b><br>${R.nb.map(b=>`<span style="font-size:36px" title="${b.n}">${b.e}</span>`).join(' ')}<br><small>${R.nb.map(b=>b.n).join(', ')}</small></div>`:''}
