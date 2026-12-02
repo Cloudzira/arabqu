@@ -5,26 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ArabQu – Belajar Seluruh Kata Al-Qur’an</title>
 <meta name="description" content="Kenali seluruh kata Al-Qur’an dari yang paling sering muncul. Level bertingkat, kuis, dan kamus. Gratis.">
-<meta name="theme-color" content="#6c52cc">
+<meta name="theme-color" content="#6f58cf">
 <meta property="og:title" content="ArabQu – Belajar Seluruh Kata Al-Qur’an">
 <meta property="og:description" content="Kenali seluruh kata Al-Qur’an dari yang paling sering muncul. Level bertingkat, kuis, dan kamus. Gratis.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <link rel="manifest" href="manifest.json">
 <script src="config.js"></script>
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Amiri+Quran&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('arabqu-theme');if(!t&&matchMedia('(prefers-color-scheme:dark)').matches)t='dark';document.documentElement.dataset.theme=t||'light'}catch(e){}</script>
 <style>
-:root{--bg1:#e8e1fb;--bg2:#f6f1fd;--paper:#fbf8f5;--card:#fff;--ink:#241a4d;--mut:#6b6590;--pri:#6c52cc;--on:#fff;--line:#e6e0f3;--gold:#e0a82a;--ok:#2e9e5b;--bad:#d64545;--emc:#1f7a45;--c1:#e6e0f8;--c2:#fadcdc;--c3:#fdeec6;--c4:#dce7fc;--h1:#d9d0f6;--h2:#c3b5f0;
---s1:#7b63d9;--s2:#5b43b8;--sf:#fff;--son:#fff;--sonf:#6c52cc;--sb:transparent;--sh:0 6px 16px rgba(30,10,90,.25);
---lk:#6c52cc;--fa:"Amiri Quran",Amiri,"Scheherazade New","Noto Naskh Arabic",serif;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
-:root[data-theme="dark"]{--lk:#b8a8ff;--bg1:#120d2b;--bg2:#1b1442;--paper:#1c1640;--card:#262058;--ink:#ece8ff;--mut:#a59fcb;--pri:#a690ff;--on:#1a1240;--line:#322a66;--emc:#7ee0a8;--c1:#2c2460;--c2:#47253f;--c3:#473d20;--c4:#20315a;--h1:#3b3080;--h2:#2b2262;--s1:#2d2668;--s2:#1c1648;--sf:#cfc8f5;--son:#a690ff;--sonf:#1a1240;--sb:rgba(166,144,255,.22);--sh:0 6px 16px rgba(0,0,0,.4);color-scheme:dark}
+:root{--bg1:#ebe6fa;--bg2:#f7f3fc;--paper:#fbf9f6;--card:#fff;--ink:#352b5e;--mut:#625c8a;--pri:#6f58cf;--on:#fff;--line:#e9e4f4;--gold:#e2b043;--ok:#2e9e5b;--bad:#d25a5a;--emc:#1b6e3e;--c1:#e9e3f8;--c2:#f9e0e0;--c3:#fbf0d0;--c4:#e0eafb;--h1:#e6e0f8;--h2:#d6ccf4;
+--s1:#7863cf;--s2:#6650c0;--sf:#fff;--son:#fff;--sonf:#5f48bd;--sb:transparent;--sh:0 6px 16px rgba(60,40,140,.2);--bsh:rgba(111,88,207,.26);
+--lk:#6350c0;--lg1:#b9a8f3;--lg2:#6f58cf;--tile:#fff;--fa:"Amiri Quran",Amiri,"Scheherazade New","Noto Naskh Arabic",serif;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+:root[data-theme="dark"]{--lk:#c0b4fa;--bg1:#17132e;--bg2:#1e1a3b;--paper:#1f1b3f;--card:#2a2552;--ink:#e2def5;--mut:#a9a4cb;--pri:#a99bec;--on:#1d1742;--line:#373066;--emc:#86e0ac;--c1:#2e2766;--c2:#46294a;--c3:#43402a;--c4:#24365e;--h1:#3a317c;--h2:#2e2766;--s1:#312b68;--s2:#221d4e;--sf:#d8d2f3;--son:#a99bec;--sonf:#1d1742;--sb:rgba(169,155,236,.2);--sh:0 6px 16px rgba(0,0,0,.35);--bsh:rgba(0,0,0,.3);--lg1:#ece6ff;--lg2:#a99bec;--tile:#2a2552;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;color:var(--ink);font:500 16px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 button,input{font-family:inherit;color:inherit}
+button,a,.nv{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 a:not(.btn){color:var(--lk)}
 a.btn{text-decoration:none}
 :focus-visible{outline:3px solid var(--pri);outline-offset:2px}
@@ -32,11 +33,11 @@ svg.i{width:20px;height:20px;flex:none}
 .app{display:grid;grid-template-columns:238px minmax(0,1fr);gap:18px;max-width:1240px;margin:0 auto;padding:18px}
 .side{background:linear-gradient(180deg,var(--s1),var(--s2));color:var(--sf);border:1px solid var(--sb);border-radius:28px;padding:26px 16px;position:sticky;top:18px;height:calc(100vh - 36px);display:flex;flex-direction:column;align-items:center}
 .brand{font-weight:800;font-size:22px;margin-bottom:16px}
-.av{width:84px;height:84px;border-radius:50%;border:4px solid rgba(255,255,255,.7);display:grid;place-items:center;position:relative;background:rgba(255,255,255,.12)}.av svg{width:40px;height:40px}
-.av::after{content:"";position:absolute;right:2px;bottom:4px;width:14px;height:14px;border-radius:50%;background:#2fd37a;border:2px solid var(--s1)}
+.av{width:84px;height:84px;border-radius:50%;border:4px solid rgba(255,255,255,.6);display:grid;place-items:center;background:var(--tile)}.av svg{width:54px;height:54px}
+svg.lg{display:block}
 .gr{font-weight:800;text-align:center;margin:12px 0 18px;font-size:15px}
 #nav{width:100%;display:flex;flex-direction:column;gap:6px}
-.nv{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;border:0;border-radius:22px;background:none;color:var(--sf);font-weight:700;font-size:15px;cursor:pointer}
+.nv{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;border:0;border-radius:22px;background:none;color:var(--sf);font-weight:700;font-size:15px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 .nv.on{background:var(--son);color:var(--sonf);box-shadow:var(--sh)}
 .main{background:var(--paper);border-radius:28px;padding:28px 30px;min-width:0}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
@@ -51,7 +52,7 @@ h1{font-size:32px;line-height:1.1;margin:0;font-weight:800}
 .win{background:var(--card);border-radius:20px;padding:16px;text-align:center;box-shadow:0 10px 24px rgba(60,40,140,.18)}
 .pill{display:inline-block;background:var(--pri);color:var(--on);border-radius:20px;padding:3px 12px;font-size:12px;font-weight:800}
 .win .ar{font-size:52px}
-.btn{display:inline-flex;gap:8px;align-items:center;justify-content:center;padding:14px 26px;border:0;border-radius:30px;background:var(--pri);color:var(--on);font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 8px 18px rgba(108,82,204,.3)}
+.btn{display:inline-flex;gap:8px;align-items:center;justify-content:center;padding:14px 26px;border:0;border-radius:30px;background:var(--pri);color:var(--on);font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 8px 18px var(--bsh)}
 .btn.b{display:flex;width:100%;margin:12px 0}.ghost{background:none;color:var(--pri);border:2px solid var(--pri);box-shadow:none}
 .nm{display:flex;gap:10px;margin:0 0 12px}.nm input{flex:1;min-width:0;height:46px;border-radius:30px;border:2px solid var(--line);background:var(--card);padding:0 16px}.nm .btn{padding:0 22px}
 .st{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
@@ -79,10 +80,10 @@ h1{font-size:32px;line-height:1.1;margin:0;font-weight:800}
 .ar,.aw{color:var(--ink)}   /* semua teks Arab satu warna: mengikuti warna teks tema (selalu kontras dgn latarnya) */
 .ar{font-family:var(--fa);direction:rtl;unicode-bidi:isolate;line-height:1.7}.opt.ar{font-size:46px;line-height:1.7;padding:8px 14px}.mid{font-size:30px}
 footer{margin:34px 0 4px;text-align:center;color:var(--mut);font-size:14px}footer .heart{color:#e11d48}footer a{color:var(--pri);text-decoration:none}
-.soc{display:flex;gap:18px;justify-content:center;margin-top:10px}.soc a{color:var(--mut);display:inline-flex}.soc svg{width:22px;height:22px}
-.tt{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(100px + env(safe-area-inset-bottom,0px));background:#241a4d;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;z-index:30}
-#sp{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,var(--s1),var(--s2));color:var(--sf);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:opacity .4s}
-#sp.off{opacity:0;pointer-events:none}#sp svg{width:72px;height:72px}#sp small{opacity:.85}
+.soc{display:flex;gap:18px;justify-content:center;margin-top:10px}.soc a{color:var(--mut);display:inline-flex;padding:6px}.soc svg{width:22px;height:22px}
+.tt{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(100px + env(safe-area-inset-bottom,0px));background:#241a4d;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;z-index:45;pointer-events:none}
+#sp{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,var(--s1),var(--s2));color:var(--sf);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:opacity .4s;pointer-events:none}
+#sp.off{opacity:0}.spl{width:112px;height:112px;border-radius:30px;background:var(--tile);display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.2);margin-bottom:6px}.spl svg{width:76px;height:76px}#sp small{opacity:.85}
 
 /* --- Mushaf Madinah (QCF v4), suara, hadiah --- */
 .nv svg.i{width:23px;height:23px;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
@@ -101,8 +102,8 @@ html.nosnd .spk{display:none!important}
 .ov .btn{text-decoration:none}
 .cf{position:fixed;top:-40px;z-index:70;font-size:26px;pointer-events:none;animation:fall 2.4s linear forwards}
 @keyframes fall{to{transform:translateY(112vh) rotate(360deg)}}
-/* --- Tema anak-anak (warna cerah & pekat; navbar jingga senada tombol) --- */
-:root[data-theme="anak"]{--lk:#c2410c;--bg1:#ffe9a8;--bg2:#bfe9ff;--paper:#fffaf0;--card:#fff;--ink:#33195c;--mut:#6a4f9c;--pri:#ff8a1f;--on:#3b1a00;--line:#ffd08a;--gold:#ffb300;--emc:#177a43;--ok:#22a45d;--bad:#e5484d;--c1:#d8c8ff;--c2:#ffc0d3;--c3:#ffe27a;--c4:#a9dcff;--h1:#ffc94d;--h2:#ff9fbf;--s1:#ffb81c;--s2:#ff8a1f;--sf:#3b1a00;--son:#fff;--sonf:#b93a00;--sb:rgba(59,26,0,.14);--sh:0 5px 12px rgba(185,58,0,.35);color-scheme:light}
+/* --- Tema anak-anak (warna pastel lembut, kontras tetap nyaman dibaca; navbar jingga muda) --- */
+:root[data-theme="anak"]{--lk:#a9501d;--bg1:#fdf1d6;--bg2:#e2f1f6;--paper:#fffaf2;--card:#fff;--ink:#4a3470;--mut:#755d9a;--pri:#f5a55c;--on:#4a2a10;--line:#f6dcb2;--gold:#f2b84b;--emc:#176b3c;--ok:#2aa862;--bad:#dc5f63;--c1:#e6def7;--c2:#fcdde5;--c3:#fdecb9;--c4:#d6e9f6;--h1:#fde6ad;--h2:#f9cdd9;--s1:#f9cd8c;--s2:#f4ab62;--sf:#59340f;--son:#fffaf2;--sonf:#9c4d17;--sb:rgba(89,52,15,.1);--sh:0 5px 12px rgba(150,80,25,.26);--bsh:rgba(236,150,70,.32);--lg1:#ffd7a0;--lg2:#ee8a2e;--tile:#fffaf2;color-scheme:light}
 [data-theme="anak"] body{font-family:"Fredoka","Plus Jakarta Sans",system-ui,sans-serif;font-size:17px}
 [data-theme="anak"] b,[data-theme="anak"] strong,[data-theme="anak"] .brand,[data-theme="anak"] .gr,[data-theme="anak"] .nv,[data-theme="anak"] .btn,[data-theme="anak"] .pill,[data-theme="anak"] .bd,[data-theme="anak"] .back{font-weight:600}
 [data-theme="anak"] h1{font-size:28px;font-weight:600;line-height:1.2}
@@ -110,34 +111,33 @@ html.nosnd .spk{display:none!important}
 [data-theme="anak"] .sh{font-size:22px;font-weight:600;line-height:1.3}
 [data-theme="anak"] .sc b{font-size:26px;font-weight:600}
 [data-theme="anak"] .eb{text-transform:none;letter-spacing:0;font-size:14px;font-weight:600}
-[data-theme="anak"] h1,[data-theme="anak"] .sh,[data-theme="anak"] .eb,[data-theme="anak"] .back,[data-theme="anak"] .dt b,[data-theme="anak"] .btn.ghost{color:#c2410c}
-[data-theme="anak"] .btn.ghost{border-color:#ff8a1f}
+[data-theme="anak"] h1,[data-theme="anak"] .sh,[data-theme="anak"] .eb,[data-theme="anak"] .back,[data-theme="anak"] .dt b,[data-theme="anak"] .btn.ghost{color:#a9501d}
+[data-theme="anak"] .btn.ghost{border-color:#f0a15a}
 [data-theme="anak"] .side,[data-theme="anak"] .main{border-radius:34px}
-[data-theme="anak"] .side{border:3px solid rgba(255,255,255,.7)}
-[data-theme="anak"] .av{background:rgba(255,255,255,.6);border-color:#fff}
+[data-theme="anak"] .side{border:2px solid rgba(255,255,255,.55)}
 [data-theme="anak"] .nv{border-radius:22px}
 [data-theme="anak"] .nv:not(.on):hover{background:rgba(255,255,255,.35)}
-[data-theme="anak"] .hero{border-radius:30px;border:3px dashed rgba(255,255,255,.95)}
-[data-theme="anak"] .btn{border-radius:22px;font-size:17px;box-shadow:0 6px 14px rgba(255,138,31,.4)}
-[data-theme="anak"] .btn:not(.ghost){border-bottom:4px solid rgba(59,26,0,.22)}
+[data-theme="anak"] .hero{border-radius:30px;border:2px dashed rgba(255,255,255,.7)}
+[data-theme="anak"] .btn{border-radius:22px;font-size:17px;box-shadow:0 6px 14px var(--bsh)}
+[data-theme="anak"] .btn:not(.ghost){border-bottom:4px solid rgba(74,42,16,.14)}
 [data-theme="anak"] .lv,[data-theme="anak"] .sc,[data-theme="anak"] .opt,[data-theme="anak"] .bgi,[data-theme="anak"] .chip{border-radius:24px}
 [data-theme="anak"] .lv,[data-theme="anak"] .opt,[data-theme="anak"] .bgi,[data-theme="anak"] .chip{border-width:2px}
 [data-theme="anak"] .opt{font-size:18px;padding:15px;font-weight:500}
 [data-theme="anak"] .opt.ar{font-size:46px;padding:8px 14px}
-[data-theme="anak"] .bd{border-radius:50%;background:var(--c3);color:#b93a00}
+[data-theme="anak"] .bd{border-radius:50%;background:var(--c3);color:#9c4d17}
 [data-theme="anak"] .bar{height:14px}
-[data-theme="anak"] .win{border-radius:26px;border:3px solid #ffb81c}
+[data-theme="anak"] .win{border-radius:26px;border:2px solid #f6d08f}
 [data-theme="anak"] .stars{font-size:56px}
-[data-theme="anak"] .st .sc:nth-child(1) .ic,[data-theme="anak"] .st .sc:nth-child(1) .ln{background:#7c4dff!important}
-[data-theme="anak"] .st .sc:nth-child(2) .ic,[data-theme="anak"] .st .sc:nth-child(2) .ln{background:#ff4f81!important}
-[data-theme="anak"] .st .sc:nth-child(3) .ic,[data-theme="anak"] .st .sc:nth-child(3) .ln{background:#f08c00!important}
-[data-theme="anak"] .st .sc:nth-child(4) .ic,[data-theme="anak"] .st .sc:nth-child(4) .ln{background:#1e88e5!important}
-[data-theme="anak"] .sc em{color:#0f6b38}
+[data-theme="anak"] .st .sc:nth-child(1) .ic,[data-theme="anak"] .st .sc:nth-child(1) .ln{background:#8e73d6!important}
+[data-theme="anak"] .st .sc:nth-child(2) .ic,[data-theme="anak"] .st .sc:nth-child(2) .ln{background:#e87a98!important}
+[data-theme="anak"] .st .sc:nth-child(3) .ic,[data-theme="anak"] .st .sc:nth-child(3) .ln{background:#dd8f2c!important}
+[data-theme="anak"] .st .sc:nth-child(4) .ic,[data-theme="anak"] .st .sc:nth-child(4) .ln{background:#5a9bd8!important}
+[data-theme="anak"] .sc em{color:#176b3c}
 @media(max-width:860px){
 .app{grid-template-columns:1fr;padding:10px 10px calc(92px + env(safe-area-inset-bottom,0px))}
-.side{position:fixed;left:10px;right:10px;top:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));height:auto;border-radius:30px;padding:8px;z-index:10;flex-direction:row}
+.side{position:fixed;left:10px;right:10px;top:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));height:auto;border-radius:30px;padding:8px;z-index:40;flex-direction:row}
 .av,.gr,.brand{display:none}#nav{flex-direction:row;gap:2px}
-.nv{flex-direction:column;gap:2px;padding:8px 4px;font-size:11px;justify-content:center;border-radius:22px}
+.nv{flex-direction:column;gap:2px;padding:8px 4px;font-size:11px;justify-content:center;border-radius:22px;min-height:54px}
 .main{padding:20px 16px}.hero{grid-template-columns:1fr;padding:20px}.st{grid-template-columns:1fr 1fr}.lvs{grid-template-columns:1fr}
 h1{font-size:26px}.tools{width:100%}.srch{flex:1 1 0;width:auto;min-width:0}}
 .up{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(120deg,var(--h1),var(--h2));border-radius:20px;padding:14px 18px;margin:18px 0 6px}
@@ -149,11 +149,15 @@ h1{font-size:26px}.tools{width:100%}.srch{flex:1 1 0;width:auto;min-width:0}}
 </style>
 </head>
 <body>
-<div id="sp"><span data-ic="q"></span><b style="font-size:26px">ArabQu</b><small>Belajar seluruh kata Al-Qur’an</small></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="aqg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a8f3" style="stop-color:var(--lg1)"/><stop offset="1" stop-color="#6f58cf" style="stop-color:var(--lg2)"/></linearGradient>
+<symbol id="aqlogo" viewBox="169 136 684 680"><path fill-rule="evenodd" fill="url(#aqg)" d="M486 154C482 154 476 155 472 156C467 157 462 157 458 158C453 159 448 160 444 161C439 162 434 163 430 164C425 165 420 167 416 168C411 169 406 171 402 172C397 174 392 176 388 178C383 179 378 181 374 184C369 186 364 188 360 190C355 193 350 195 346 198C341 201 336 204 332 208C327 211 322 213 318 216C313 220 308 223 304 227C299 231 294 235 290 240C285 244 280 248 276 252C271 257 267 261 263 266C259 271 255 275 251 280C247 285 244 289 240 294C237 299 234 303 231 308C228 313 225 317 222 322C219 327 217 331 215 336C213 341 210 345 208 350C205 355 204 359 202 364C201 369 199 373 197 378C195 383 194 387 192 392C191 397 190 401 189 406C188 411 186 415 186 420C184 425 184 429 183 434C182 439 181 443 181 448C181 453 181 457 180 462C180 467 179 471 179 476C179 481 179 485 179 490C179 495 181 499 181 504C181 509 181 513 181 518C181 523 183 527 184 532C184 537 185 541 186 546C187 551 189 555 190 560C192 565 192 569 193 574C194 579 196 583 198 588C199 593 202 597 204 602C206 607 208 611 210 616C212 621 214 625 216 630C219 635 222 639 224 644C227 649 230 653 234 658C237 663 240 667 244 672C247 677 251 681 255 686C259 691 264 696 268 700C272 704 277 709 282 713C287 717 291 721 296 725C301 729 305 732 310 735C315 738 319 742 324 746C329 749 333 751 338 754C343 756 347 759 352 761C357 763 361 766 366 768C371 770 375 773 380 775C385 777 389 779 394 780C399 782 403 783 408 784C413 786 417 787 422 788C427 789 431 791 436 792C441 793 445 794 450 794C455 795 459 795 464 796C469 797 473 798 478 798C483 799 487 799 492 800C497 800 501 800 506 800C511 800 515 800 520 800C525 800 529 800 534 800C539 799 543 799 548 798C553 798 557 797 562 796C567 796 571 794 576 794C581 793 585 792 590 791C595 790 599 790 604 788C609 787 613 785 618 784C623 782 627 780 632 778C637 777 641 775 646 773C651 771 655 770 660 768C665 766 669 763 674 760C679 758 683 754 688 754C693 753 697 756 702 759C706 762 710 766 715 768C720 771 724 773 729 776C734 778 738 779 743 781C748 783 752 784 757 786C762 787 766 787 771 788C776 788 780 787 785 786C790 786 794 786 799 784C804 782 809 778 813 774C817 771 821 766 824 762C827 757 828 752 829 748C830 743 831 738 830 734C830 729 830 724 828 720C826 715 823 710 820 706C817 701 812 698 808 694C804 691 799 689 794 687C789 685 782 684 780 681C778 678 780 672 782 668C785 663 790 658 793 654C796 649 798 644 801 640C804 635 807 630 810 626C812 621 814 616 816 612C818 607 820 602 822 598C824 593 825 588 826 584C828 579 830 574 832 570C833 565 834 560 836 556C836 551 837 546 838 542C838 537 839 532 840 528C841 523 841 518 842 514C843 509 843 504 844 500C844 495 844 490 844 486C844 481 844 476 844 472C844 467 844 462 844 458C843 453 842 448 842 444C841 439 840 434 840 430C839 425 837 420 836 416C836 411 835 406 834 402C833 397 831 392 830 388C828 383 827 378 825 374C823 369 822 364 820 360C818 355 816 350 814 346C811 341 810 336 807 332C804 327 801 322 798 318C796 313 793 308 790 304C786 299 783 294 780 290C777 285 773 280 769 276C765 271 761 266 756 262C752 257 747 252 742 248C738 243 733 239 728 234C724 230 719 227 714 223C710 219 705 216 700 213C696 210 691 206 686 204C682 200 677 198 672 195C668 192 663 190 658 188C654 186 649 184 644 182C640 180 635 178 630 176C626 174 621 172 616 170C612 169 607 167 602 166C598 165 593 164 588 162C584 161 579 160 574 160C570 159 565 158 560 158C556 157 551 156 546 156C542 155 537 154 532 154C528 154 523 154 518 154C514 154 509 154 504 154C500 154 494 154 490 154C487 154 489 154 486 154ZM451 591C455 591 460 590 465 590C470 591 474 591 479 592C484 592 488 591 493 591C498 591 502 590 507 590C512 591 516 592 521 592C526 592 530 591 535 590C540 590 544 590 549 590C554 591 558 592 563 592C568 592 572 591 577 590C582 590 587 589 591 591C595 593 598 599 601 604C604 608 604 613 606 618C608 622 611 627 613 632C615 636 618 641 620 646C622 650 625 655 628 660C630 664 634 670 632 674C631 677 623 679 618 682C614 684 609 687 604 689C600 691 595 692 590 694C586 695 581 697 576 698C572 699 567 700 562 700C558 702 553 703 548 704C544 705 539 705 534 705C530 705 525 705 520 705C516 705 511 706 506 706C502 706 497 706 492 706C488 705 483 704 478 704C474 703 469 702 464 702C460 701 455 700 450 698C446 697 441 696 436 695C432 694 427 691 422 690C418 688 413 686 408 684C404 681 397 680 394 677C392 674 393 668 394 663C395 658 398 654 400 649C402 644 405 640 407 635C409 630 411 626 413 621C415 616 418 612 420 607C423 602 424 596 428 593C432 590 438 592 442 592C446 591 447 591 451 591ZM510 419C512 419 516 426 518 430C521 434 524 439 526 444C528 449 530 453 532 458C534 463 536 467 538 472C540 477 545 483 544 486C543 489 536 489 531 490C526 490 522 490 517 490C512 490 508 489 503 489C498 489 493 491 489 490C485 489 479 488 478 484C478 481 483 475 486 470C488 466 489 461 492 456C494 452 496 447 498 442C500 438 503 432 504 428C506 425 507 419 510 419ZM494 246C497 246 503 245 508 246C513 246 517 246 522 246C527 247 531 246 536 246C541 247 545 248 550 248C555 249 559 250 564 252C569 253 573 254 578 255C583 256 587 257 592 259C597 261 601 263 606 265C611 267 615 270 620 272C625 274 629 277 634 280C639 282 643 286 648 289C653 292 657 295 662 298C667 302 672 307 676 312C680 316 685 320 689 324C693 329 697 334 701 338C705 343 707 348 710 352C714 357 717 362 720 366C722 371 724 376 726 380C729 385 732 390 734 394C735 399 736 404 738 408C740 413 741 418 742 422C744 427 744 432 745 436C746 441 747 446 748 450C748 455 749 460 750 464C750 469 749 474 749 478C749 483 750 488 750 492C749 497 749 502 748 506C748 511 746 516 746 520C744 525 744 530 742 534C741 539 740 544 738 548C737 553 736 558 734 562C732 567 729 572 726 576C723 581 720 590 718 590C715 590 711 582 709 578C707 573 705 568 703 564C701 559 698 554 696 550C693 545 692 540 690 536C687 531 684 526 682 522C679 517 678 512 676 508C673 503 670 498 668 494C666 489 664 484 662 480C660 475 657 470 654 466C652 461 650 456 648 452C645 447 643 442 640 438C638 433 636 428 634 424C632 419 630 414 628 410C625 405 623 400 620 396C618 391 615 386 613 382C611 377 609 372 606 368C604 363 602 358 600 354C597 349 595 344 593 340C591 335 589 330 586 326C584 321 582 316 580 312C577 307 574 302 570 298C567 293 563 288 558 284C554 280 549 277 544 274C540 272 535 271 530 270C526 268 521 267 516 267C512 267 507 267 502 268C498 268 493 269 488 270C484 272 479 274 474 276C470 279 465 283 460 288C456 292 453 296 450 301C447 306 445 310 443 315C441 320 438 324 436 329C434 334 432 338 430 343C427 348 424 352 422 357C420 362 418 366 416 371C413 376 411 380 408 385C406 390 404 394 402 399C400 404 396 408 394 413C392 418 390 422 388 427C385 432 383 436 380 441C378 446 376 450 374 455C372 460 369 464 367 469C365 474 362 478 360 483C358 488 355 492 353 497C351 502 349 506 347 511C345 516 342 520 340 525C337 530 336 534 334 539C331 544 328 548 326 553C323 558 322 562 320 567C317 572 315 578 312 581C309 584 304 588 302 586C299 585 297 577 295 572C293 568 291 563 290 558C288 554 286 549 284 544C283 540 281 535 280 530C278 526 278 521 277 516C276 512 276 507 276 502C275 498 274 493 274 488C273 484 273 479 274 474C274 470 275 465 276 460C276 456 276 451 276 446C276 442 277 437 278 432C280 428 281 423 282 418C284 414 285 409 287 404C289 400 291 395 292 390C294 386 296 381 298 376C300 372 304 367 306 362C309 358 312 353 316 348C319 344 323 339 326 334C330 330 335 325 339 320C343 316 348 311 352 307C357 303 362 299 366 295C371 291 376 289 380 286C385 282 390 279 394 276C399 273 404 271 408 269C413 267 418 265 422 263C427 261 432 260 436 258C441 256 446 255 450 254C455 252 460 251 464 250C469 249 474 249 478 248C483 247 490 246 492 246C495 246 491 246 494 246Z"/></symbol>
+</defs></svg>
+<div id="sp"><div class="spl"><svg class="lg" aria-hidden="true"><use href="#aqlogo"/></svg></div><b style="font-size:26px">ArabQu</b><small>Belajar seluruh kata Al-Qur’an</small></div>
 <noscript><p style="padding:20px">ArabQu membutuhkan JavaScript. Aktifkan JavaScript di browser kamu.</p></noscript>
 <div class="app">
   <aside class="side">
-    <div class="brand">ArabQu</div><div class="av" data-ic="q"></div><div class="gr" id="gr"></div>
+    <div class="brand">ArabQu</div><div class="av"><svg class="lg" aria-hidden="true"><use href="#aqlogo"/></svg></div><div class="gr" id="gr"></div>
     <nav id="nav" aria-label="Menu utama"></nav>
   </aside>
   <section class="main">
@@ -161,14 +165,6 @@ h1{font-size:26px}.tools{width:100%}.srch{flex:1 1 0;width:auto;min-width:0}}
       <div><h1 id="ttl">Beranda</h1><div class="dt" id="dt"></div></div>
         </div>
     <div id="c"></div>
-    <footer>
-      <div>Crafted with <span class="heart">♥</span> by <a href="https://kurniapedia.my.id/" target="_blank" rel="noopener"><b>Kurniapedia</b></a> 2026</div>
-      <div class="soc">
-        <a href="https://instagram.com/kurniapedia" target="_blank" rel="noopener" aria-label="Instagram Kurniapedia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
-        <a href="https://tiktok.com/@kurniapedia" target="_blank" rel="noopener" aria-label="TikTok Kurniapedia"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.3a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.6a5.7 5.7 0 1 0 4.9 5.7V9.4a7.3 7.3 0 0 0 4.3 1.4V7.7a4.3 4.3 0 0 1-3.2-1.9z"/></svg></a>
-        <a href="https://kurniapedia.my.id/" target="_blank" rel="noopener" aria-label="Website Kurniapedia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></a>
-      </div>
-    </footer>
   </section>
 </div>
 
@@ -179,6 +175,8 @@ const LC=[0,60,200,500,1000,2000,3500,5500,8000,11000,1e9];   // batas peringkat
 const NM=['Pemula','Dasar','Umum','Menengah','Lanjut','Mahir','Ahli','Pakar','Langka','Sangat langka'];
 const NO=[3,4,4,4,5,5,5,6,6,6];                                 // jumlah pilihan jawaban per level
 const admin=location.search.includes('admin');
+const SHOW_MF=false;   /* ubah ke true jika ingin menampilkan lagi pilihan "Mushaf Madinah / Teks biasa" di tab Profil */
+const LOGO_D=document.querySelector('#aqlogo path').getAttribute('d');   /* bentuk logo ArabQu (dipakai di sertifikat) */
 const BUY='https://lynk.id/kurniapedia/11xywlrl2lrk/checkout';   /* cadangan jika config.js belum termuat / masih versi lama di cache */
 const CFG=Object.assign({freeLevels:1,buyUrl:BUY,proHashes:[]},window.ARABQU_CFG||{});
 if(!/^https?:\/\//.test(CFG.buyUrl||''))CFG.buyUrl=BUY;
@@ -188,7 +186,8 @@ const edLock=i=>!PRO&&i>=CFG.freeLevels;         // level terkunci karena edisi 
 
 /* ===== ALAT BANTU ===== */
 const $=id=>document.getElementById(id);
-const I={q:'<circle cx="11.5" cy="11" r="7.3"/><path d="M14.5 14.4 17.2 17.4" stroke="#f0b830" stroke-width="2.6"/><circle cx="9.3" cy="9.4" r=".95" fill="currentColor" stroke="none"/><circle cx="13.7" cy="9.4" r=".95" fill="currentColor" stroke="none"/><path d="M8.9 12.2q2.6 2.3 5.2 0" stroke-width="1.5"/>',home:'<path d=\"M4.5 11.2 10.7 5.6a2 2 0 0 1 2.6 0l6.2 5.6\"/><path d=\"M6.5 10v7.5A2.5 2.5 0 0 0 9 20h6a2.5 2.5 0 0 0 2.5-2.5V10\"/><path d=\"M10 20v-4a2 2 0 0 1 4 0v4\"/>',play:'<circle cx=\"12\" cy=\"12\" r=\"9.2\"/><path d=\"m10.4 9 4.6 3-4.6 3z\" fill=\"currentColor\"/>',book:'<path d=\"M12 7C10.3 5.4 8 4.8 5.6 5.2A1.5 1.5 0 0 0 4.4 6.7v10.1a1 1 0 0 0 1.2 1c2.2-.3 4.4.1 6.4 1.4 2-1.3 4.2-1.7 6.4-1.4a1 1 0 0 0 1.2-1V6.7a1.5 1.5 0 0 0-1.2-1.5C16 4.8 13.7 5.4 12 7z\"/><path d=\"M12 7v11.8\"/>',chart:'<rect x=\"4\" y=\"12\" width=\"4\" height=\"8\" rx=\"1.8\"/><rect x=\"10\" y=\"4\" width=\"4\" height=\"16\" rx=\"1.8\"/><rect x=\"16\" y=\"8.5\" width=\"4\" height=\"11.5\" rx=\"1.8\"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'};
+setTimeout(()=>{const s=$('sp');if(s){s.classList.add('off');setTimeout(()=>s.remove(),500)}},7000);   /* pengaman: layar pembuka tidak pernah menutupi aplikasi lebih dari 7 detik */
+const I={home:'<path d=\"M4.5 11.2 10.7 5.6a2 2 0 0 1 2.6 0l6.2 5.6\"/><path d=\"M6.5 10v7.5A2.5 2.5 0 0 0 9 20h6a2.5 2.5 0 0 0 2.5-2.5V10\"/><path d=\"M10 20v-4a2 2 0 0 1 4 0v4\"/>',play:'<circle cx=\"12\" cy=\"12\" r=\"9.2\"/><path d=\"m10.4 9 4.6 3-4.6 3z\" fill=\"currentColor\"/>',book:'<path d=\"M12 7C10.3 5.4 8 4.8 5.6 5.2A1.5 1.5 0 0 0 4.4 6.7v10.1a1 1 0 0 0 1.2 1c2.2-.3 4.4.1 6.4 1.4 2-1.3 4.2-1.7 6.4-1.4a1 1 0 0 0 1.2-1V6.7a1.5 1.5 0 0 0-1.2-1.5C16 4.8 13.7 5.4 12 7z\"/><path d=\"M12 7v11.8\"/>',chart:'<rect x=\"4\" y=\"12\" width=\"4\" height=\"8\" rx=\"1.8\"/><rect x=\"10\" y=\"4\" width=\"4\" height=\"16\" rx=\"1.8\"/><rect x=\"16\" y=\"8.5\" width=\"4\" height=\"11.5\" rx=\"1.8\"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'};
 I.gift='<rect x=\"3.5\" y=\"8.5\" width=\"17\" height=\"4\" rx=\"2\"/><path d=\"M5 12.5V18a2.5 2.5 0 0 0 2.5 2.5h9A2.5 2.5 0 0 0 19 18v-5.5M12 8.5v12M12 8.5C12 6.2 10.6 4.5 9 4.5a2 2 0 0 0 0 4M12 8.5c0-2.3 1.4-4 3-4a2 2 0 0 1 0 4\"/>';
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
 const range=(a,b)=>Array.from({length:Math.max(0,b-a)},(_,i)=>a+i);
@@ -208,10 +207,11 @@ const KID=()=>document.documentElement.dataset.theme==='anak';
 let W=[],LV=[],TOT=0,V='home',DP=null;                // W = kata: [arab, arti, jumlah muncul], urut dari tersering
 let S={xp:0,streak:0,last:'',done:{},name:'',bs:0,lc:{},bd:{},ho:0,mf:1};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem('arabqu2')))}catch(e){}
+if(!SHOW_MF)S.mf=1;   /* pilihan disembunyikan: selalu Mushaf Madinah (otomatis kembali ke teks biasa jika font gagal dimuat) */
 const save=()=>{try{localStorage.setItem('arabqu2',JSON.stringify(S))}catch(e){}};
 const streakNow=()=>(S.last===day(new Date())||S.last===yest())?S.streak:0;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e});
-const TC={light:'#6c52cc',dark:'#120d2b',anak:'#ff8a1f'};
+const TC={light:'#6f58cf',dark:'#17132e',anak:'#f4ab62'};
 function metaTheme(){const m=document.querySelector('meta[name=theme-color]');if(m)m.content=TC[document.documentElement.dataset.theme]||TC.light}
 function setTheme(t){
   document.documentElement.dataset.theme=t;try{localStorage.setItem('arabqu-theme',t)}catch(e){}
@@ -251,8 +251,17 @@ function greet(){
   $('dt').innerHTML=`<b>${hijri()}</b>${new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}`;
 }
 const NAV=[['home','Beranda','home'],['quiz','Latihan','play'],['kamus','Kamus','book'],['hadiah','Hadiah','gift'],['profil','Profil','user']];
-function setNav(k){V=k;$('nav').innerHTML=NAV.map(n=>`<button class="nv ${n[0]===k?'on':''}" onclick="nav('${n[0]}')">${ic(n[2])}<span>${n[1]}</span></button>`).join('')}
-function nav(k){({home:home,quiz:()=>startQuiz(-1),kamus:kamus,hadiah:hadiah,profil:profil})[k]()}
+function buildNav(){   /* menu bawah dibuat SEKALI. Sebelumnya dibuat ulang tiap pindah layar sehingga ketukan kadang hilang */
+  $('nav').innerHTML=NAV.map(n=>`<button type="button" class="nv" data-k="${n[0]}" aria-label="${n[1]}">${ic(n[2])}<span>${n[1]}</span></button>`).join('');
+  $('nav').addEventListener('click',e=>{const b=e.target.closest('.nv');if(b)go(b.dataset.k)});
+}
+function setNav(k){V=k;document.querySelectorAll('#nav .nv').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
+let BUSY=false;   /* true saat data kata sedang diunduh */
+function go(k){
+  if(BUSY){msg('Data sedang disiapkan, tunggu sebentar');return}
+  if(!W.length){setup();return}   /* data belum ada: sebelumnya menu Latihan/Kamus/Hadiah error diam-diam */
+  try{({home:home,quiz:()=>startQuiz(-1),kamus:kamus,hadiah:hadiah,profil:profil})[k]()}catch(e){console.error(e);msg('Terjadi kendala, coba lagi')}
+}
 function show(h,t,k){$('c').innerHTML=h;$('ttl').textContent=t;setNav(k);scrollTo(0,0);hydrate()}
 
 
@@ -403,18 +412,19 @@ function setup(m){
 }
 async function runBuild(){
   show(`<h3 class="sh">Menyiapkan data…</h3><div class="bar"><i id="pb" style="width:0"></i></div><p class="mut" id="pt">Mengunduh surah 0 dari 114</p>`,'ArabQu','home');
+  BUSY=true;
   try{
     W=await build(n=>{$('pb').style.width=(n/114*100)+'%';$('pt').textContent=`Mengunduh surah ${n} dari 114`});
     try{localStorage.setItem(DATA_KEY,JSON.stringify(W))}catch(e){}
-    init();home();
-  }catch(e){setup('Gagal mengunduh data ('+e.message+'). Periksa internet lalu coba lagi.')}
+    BUSY=false;init();home();
+  }catch(e){BUSY=false;W=[];setup('Gagal mengunduh data ('+e.message+'). Periksa internet lalu coba lagi.')}
 }
 function dl(){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(W)],{type:'application/json'}));
   a.download=DATA_FILE;a.click();
 }
 async function boot(){
-  document.querySelectorAll('[data-ic]').forEach(e=>e.innerHTML=ic(e.dataset.ic));
+  buildNav();
   metaTheme();greet();voices();await initPro();
   try{
     try{W=JSON.parse(localStorage.getItem(DATA_KEY))||[]}catch(e){W=[]}
@@ -438,7 +448,7 @@ function home(){
     ${S.name?'':`<p class="mut"><a href="#" onclick="profil();return false"><b>Isi namamu di Profil</b></a> agar tercetak di sertifikat.</p>`}
     <button class="btn" onclick="${next>=0?`study(${next})`:'startQuiz(-1)'}">${ic('play')} Mulai belajar hari ini</button></div>
     <div class="win"><span class="pill">Kata hari ini</span><div class="ar">${A(wi)}</div><b>${k[1]}</b><br><small>muncul ${k[2]} kali</small><br>${spk(wi)}</div></div>
-  <div class="st">${card('c1','#7a62d8','book','Kata dikenal',kw,'dari '+W.length+' kata')}${card('c2','#e5576b','cal','Hari konsisten',streakNow(),streakNow()?'Pertahankan!':'Mulai dari hari ini')}${card('c3','#d38a0a','check','Pelajaran selesai',dk.length,'dari '+Math.ceil(W.length/10))}${card('c4','#4a7de0','moon','Cakupan Al-Qur’an',pct+'%','teks yang kamu kenali')}</div>
+  <div class="st">${card('c1','#7f6bd6','book','Kata dikenal',kw,'dari '+W.length+' kata')}${card('c2','#e0707f','cal','Hari konsisten',streakNow(),streakNow()?'Pertahankan!':'Mulai dari hari ini')}${card('c3','#d9962a','check','Pelajaran selesai',dk.length,'dari '+Math.ceil(W.length/10))}${card('c4','#5f8be0','moon','Cakupan Al-Qur’an',pct+'%','teks yang kamu kenali')}</div>
   <div class="eb">Jalur belajar</div><h3 class="sh">Naik level, kenali seluruh kata.</h3>
   <div class="lvs">${LV.map(l=>`<button class="lv ${open(l.i)?'':'lock'}" onclick="lvl(${l.i})"><span class="bd">${open(l.i)?l.i+1:'🔒'}</span><span class="g"><b>${NM[l.i]}</b><small>${edLock(l.i)?'Premium · ':''}kata ke-${l.s+1} sampai ${l.e}</small><div class="bar"><i style="width:${doneIn(l)/l.n*100}%"></i></div></span><small>${doneIn(l)}/${l.n}</small></button>`).join('')}</div>${up()}`,'Beranda','home');
 }
@@ -477,6 +487,14 @@ async function share(){
   try{if(navigator.share)await navigator.share({title:'ArabQu',text:t,url:u});else{await navigator.clipboard.writeText(t+' '+u);msg('Tautan disalin')}}catch(e){}
 }
 function inst(){DP.prompt();DP=null;profil()}
+const FOOT=`<footer>
+      <div>Crafted with <span class="heart">♥</span> by <a href="https://kurniapedia.my.id/" target="_blank" rel="noopener"><b>Kurniapedia</b></a> 2026</div>
+      <div class="soc">
+        <a href="https://instagram.com/kurniapedia" target="_blank" rel="noopener" aria-label="Instagram Kurniapedia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="https://tiktok.com/@kurniapedia" target="_blank" rel="noopener" aria-label="TikTok Kurniapedia"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.3a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.6a5.7 5.7 0 1 0 4.9 5.7V9.4a7.3 7.3 0 0 0 4.3 1.4V7.7a4.3 4.3 0 0 1-3.2-1.9z"/></svg></a>
+        <a href="https://kurniapedia.my.id/" target="_blank" rel="noopener" aria-label="Website Kurniapedia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></a>
+      </div>
+    </footer>`;   /* footer + ikon medsos: HANYA tampil di tab Profil */
 function profil(){
   const th=document.documentElement.dataset.theme;
   show(`<div class="sec" style="margin-top:0"><h3 class="sh">Nama panggilan</h3>
@@ -486,8 +504,8 @@ function profil(){
   ${PRO?'<p class="fb good"><b>ArabQu Premium aktif.</b> Semua level dan kamus lengkap terbuka di perangkat ini.</p>':wall('Kamu memakai versi gratis (Level 1)')}</div>
   <div class="sec"><h3 class="sh">Tampilan</h3>
   <div class="thm">${[['light','☀️ Terang'],['dark','🌙 Gelap'],['anak','🎈 Anak-anak']].map(t=>`<button class="btn ${th===t[0]?'':'ghost'}" onclick="setTheme('${t[0]}')">${t[1]}</button>`).join('')}</div>
-  <div class="thm" style="grid-template-columns:1fr 1fr"><button class="btn ${S.mf===0?'ghost':''}" onclick="mfSet(1)">Mushaf Madinah</button><button class="btn ${S.mf===0?'':'ghost'}" onclick="mfSet(0)">Teks biasa</button></div>
-  <p class="mut">Mushaf Madinah memakai font QCF v4 per halaman mushaf. Butuh internet saat pertama kali memuat, lalu tersimpan untuk dipakai offline.</p></div>
+  ${SHOW_MF?`<div class="thm" style="grid-template-columns:1fr 1fr"><button class="btn ${S.mf===0?'ghost':''}" onclick="mfSet(1)">Mushaf Madinah</button><button class="btn ${S.mf===0?'':'ghost'}" onclick="mfSet(0)">Teks biasa</button></div>
+  <p class="mut">Mushaf Madinah memakai font QCF v4 per halaman mushaf. Butuh internet saat pertama kali memuat, lalu tersimpan untuk dipakai offline.</p>`:''}</div>
   <div class="sec"><h3 class="sh">Tanggal Hijriyah</h3>
   <p style="margin:0 0 8px">Hari ini: <b>${hijri()}</b></p>
   <div class="thm" style="grid-template-columns:1fr 1fr"><button class="btn ghost" onclick="hoSet(-1)">− 1 hari</button><button class="btn ghost" onclick="hoSet(1)">+ 1 hari</button></div>
@@ -498,7 +516,7 @@ function profil(){
   <button class="btn b ghost" onclick="reset(this)">Reset progres</button>
   ${admin?'<button class="btn b ghost" onclick="dl()">Unduh data kata-quran.json</button>':''}</div>
   <div class="sec"><h3 class="sh">Tentang</h3>
-  <p class="mut">ArabQu membantu mengenal seluruh kata dalam Al-Qur’an, dimulai dari yang paling sering muncul. Teks dan terjemah per kata bersumber dari Quran.com. Arti per kata bukan tafsir, jadi untuk makna ayat rujuklah guru atau kitab tafsir. Font mushaf Madinah (QCF v4) dimuat dari Quran Foundation. Progres tersimpan di perangkat ini.</p></div>`,'Profil','profil');
+  <p class="mut">ArabQu membantu mengenal seluruh kata dalam Al-Qur’an, dimulai dari yang paling sering muncul. Teks dan terjemah per kata bersumber dari Quran.com. Arti per kata bukan tafsir, jadi untuk makna ayat rujuklah guru atau kitab tafsir. Font mushaf Madinah (QCF v4) dimuat dari Quran Foundation. Progres tersimpan di perangkat ini.</p></div>${FOOT}`,'Profil','profil');
 }
 
 
@@ -571,7 +589,9 @@ async function cert(i){
   const dt=new Date((S.lc[i]||day(new Date()))+'T12:00:00');
   x.fillStyle='#6b6590';x.font=`500 28px ${sans}`;
   x.fillText(dt.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+'  •  '+hijri(dt),Wd/2,870);
-  x.fillStyle='#6c52cc';x.font=`800 40px ${sans}`;x.fillText('ArabQu',Wd/2,985);
+  x.font=`800 40px ${sans}`;const tw=x.measureText('ArabQu').width,ls=60,gx=Wd/2-(ls+16+tw)/2;
+  try{x.save();x.translate(gx,940);x.scale(ls/684,ls/684);x.translate(-169,-136);const lg=x.createLinearGradient(0,154,0,799);lg.addColorStop(0,'#a495e8');lg.addColorStop(1,'#6c52cc');x.fillStyle=lg;x.fill(new Path2D(LOGO_D),'evenodd');x.restore()}catch(e){}
+  x.fillStyle='#6c52cc';x.textAlign='left';x.fillText('ArabQu',gx+ls+16,985);x.textAlign='center';
   x.fillStyle='#6b6590';x.font=`500 24px ${sans}`;x.fillText('Belajar seluruh kata Al-Qur’an  •  kurniapedia.my.id',Wd/2,1025);
   x.fillStyle='#e0a82a';x.beginPath();x.arc(1330,930,78,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(1330,930,64,0,7);x.fill();
   x.fillStyle='#e0a82a';x.font=`800 78px ${sans}`;x.textBaseline='middle';x.fillText('★',1330,936);
