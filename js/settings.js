@@ -17,16 +17,16 @@ const LC = [0, 60, 200, 500, 1000, 2000, 3500, 5500, 8000, 11000, 1e9]; // batas
 
 // Nama tiap level (urut dari Level 1 sampai 10).
 const NM = [
-  'Pemula',
-  'Dasar',
-  'Umum',
-  'Menengah',
-  'Lanjut',
-  'Mahir',
-  'Ahli',
-  'Pakar',
-  'cendekia',
-  'Mumtaz',
+  'PEMULA',
+  'DASAR',
+  'UMUM',
+  'MENENGAH',
+  'LANJUT',
+  'MAHIR',
+  'AHLI',
+  'PAKAR',
+  'CENDEKIA',
+  'MUMTAZ',
 ];
 
 // Jumlah pilihan jawaban di kuis untuk tiap level (makin tinggi, makin banyak).
