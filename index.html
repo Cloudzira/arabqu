@@ -682,8 +682,11 @@ async function cert(i){
     x.fillStyle=gold(q[0]-36,q[1]-36,q[0]+36,q[1]+36);star(q[0],q[1],36,0);x.fill();
     x.fillStyle=DEEP;star(q[0],q[1],22,Math.PI/8);x.fill();
     x.fillStyle=gold(q[0]-9,q[1]-9,q[0]+9,q[1]+9);x.beginPath();x.arc(q[0],q[1],8,0,7);x.fill()});
-  /* kepala: basmalah, judul Arab, judul Latin */
-  x.fillStyle=gold(cx-300,0,cx+300,0);x.font=`400 52px ${AR}`;x.fillText('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',cx,165);
+  /* nomor sertifikat */
+  let hs=0;for(const ch of S.name+'|'+i+'|'+(S.lc[i]||''))hs=(hs*31+ch.charCodeAt(0))>>>0;
+  const no='No. AQ-'+String(i+1).padStart(2,'0')+'-'+(S.lc[i]||day(new Date())).replace(/-/g,'')+'-'+hs.toString(36).toUpperCase().padStart(4,'0').slice(0,4);
+  /* kepala: nomor sertifikat, judul Arab, judul Latin */
+  x.fillStyle=DG;x.font=`700 28px ${SF}`;ls(6);x.fillText(no,cx+3,160);ls(0);
   x.fillStyle=INK;x.font=`400 112px ${AR}`;x.fillText('شهادة تقدير',cx,290);
   x.fillStyle=DG;x.font=`700 36px ${SF}`;ls(14);x.fillText('SERTIFIKAT PENCAPAIAN',cx+7,355);ls(0);
   x.strokeStyle=gold(cx-280,0,cx+280,0);x.lineWidth=2.5;[[cx-290,cx-34],[cx+34,cx+290]].forEach(a=>{x.beginPath();x.moveTo(a[0],392);x.lineTo(a[1],392);x.stroke()});
@@ -716,13 +719,9 @@ async function cert(i){
   for(let k=0;k<64;k++){const a=k/64*Math.PI*2,r=k%2?90:99;x[k?'lineTo':'moveTo'](sx+Math.cos(a)*r,sy+Math.sin(a)*r)}x.closePath();x.fill();
   x.fillStyle=DEEP;x.beginPath();x.arc(sx,sy,80,0,7);x.fill();
   x.strokeStyle='#f3d98a';x.lineWidth=2.5;x.beginPath();x.arc(sx,sy,72,0,7);x.stroke();
-  const lsz=76;
-  try{x.save();x.translate(sx-lsz/2,sy-62);x.scale(lsz/684,lsz/684);x.translate(-169,-136);const lg=x.createLinearGradient(0,154,0,799);lg.addColorStop(0,'#fff0b0');lg.addColorStop(1,'#d4a63c');x.fillStyle=lg;x.fill(new Path2D(LOGO_D),'evenodd');x.restore()}catch(e){}
-  x.fillStyle='#f3d98a';x.font=`700 17px ${SF}`;ls(5);x.fillText('LEVEL '+(i+1),sx+2,sy+57);ls(0);
-  /* nomor sertifikat */
-  let hs=0;for(const ch of S.name+'|'+i+'|'+(S.lc[i]||''))hs=(hs*31+ch.charCodeAt(0))>>>0;
-  const no='No. AQ-'+String(i+1).padStart(2,'0')+'-'+(S.lc[i]||day(new Date())).replace(/-/g,'')+'-'+hs.toString(36).toUpperCase().padStart(4,'0').slice(0,4);
-  x.fillStyle=DG;x.font=`600 17px ${SF}`;ls(4);x.fillText(no,cx+2,1042);ls(0);
+  const lsz=70;
+  try{x.save();x.translate(sx-lsz/2,sy-60);x.scale(lsz/684,lsz/684);x.translate(-169,-136);const lg=x.createLinearGradient(0,154,0,799);lg.addColorStop(0,'#fff0b0');lg.addColorStop(1,'#d4a63c');x.fillStyle=lg;x.fill(new Path2D(LOGO_D),'evenodd');x.restore()}catch(e){}
+  x.fillStyle='#f3d98a';x.font=`700 15px ${SF}`;ls(3);x.fillText('LEVEL '+(i+1),sx+1.5,sy+40);ls(0);
   const url=c.toDataURL('image/png'),fn=('Sertifikat-ArabQu-Level-'+(i+1)+'-'+S.name).replace(/[^\w\-]+/g,'_')+'.png';
   const o=document.createElement('div');o.className='ov';
   o.innerHTML=`<img alt="Sertifikat ArabQu Level ${i+1}" src="${url}"><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="btn" href="${url}" download="${fn}">Unduh gambar</a><button class="btn ghost" style="background:#fff" onclick="this.closest('.ov').remove()">Tutup</button></div>`;
