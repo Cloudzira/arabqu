@@ -9,14 +9,14 @@ Untuk pemula. Ikuti urut dari atas. Kira-kira 30-45 menit, di luar waktu menungg
 | ArabQu memanggil `api.quran.com` langsung (API lama tanpa kunci, berstatus *deprecated* sejak 1 Des 2026) | ArabQu memanggil `/api/quran` milik kamu sendiri. File `functions/api/quran.js` yang membawa kunci rahasia ke API Quran Foundation |
 | Data kata disimpan di HP tanpa batas waktu | Data kata disimpan paling lama **7 hari**, lalu diperbarui otomatis saat online (syarat Quran Foundation) |
 | Ada tombol admin "Unduh kata-quran.json" dan pemuatan `kata-quran.json` | Dihapus (membagikan data mentah lewat file/repo dianggap redistribusi) |
-| Huruf Arab memakai font mushaf Madinah (QCF) dari server Quran Foundation | Huruf Arab memakai **Amiri Quran** (lisensi SIL OFL, dari Google Fonts). Pilihan "Mushaf Madinah" dihapus, dan aplikasi tidak lagi mengunduh font per halaman |
+| Huruf Arab memakai font mushaf Madinah (QCF) | **Tetap mushaf Madinah sebagai default sementara**, dengan saklar `ARAB_FONT` di `js/settings.js`: `'qcf'` (mushaf) atau `'amiri'` (Amiri Quran, lisensi OFL). Jika Quran Foundation tidak mengizinkan font mushaf, ubah ke `'amiri'` |
 | Belum ada Kebijakan Privasi dan Syarat | `privacy.html` dan `terms.html`, tertaut dari tab Profil |
 
 ## Isi paket
 
 ```
 index.html, config.js, manifest.json, sw.js, css/, js/   aplikasi (struktur modul milik kamu)
-js/arab.js              huruf Arab (Amiri Quran), menggantikan js/mushaf.js
+js/arab.js              huruf Arab dua mode (mushaf QCF / Amiri Quran), menggantikan js/mushaf.js
 js/data.js, js/main.js, js/settings.js   unduh data lewat /api/quran + aturan 7 hari
 privacy.html            Kebijakan Privasi   <- ISI email dan alamat pos
 terms.html              Syarat Penggunaan   <- ISI email
@@ -116,4 +116,4 @@ Kekurangannya: setelah lebih dari seminggu tanpa internet, pengguna harus online
 
 ## Kredit yang sudah ada
 
-Bagian **Tentang** di tab Profil mencantumkan Quran Foundation (Quran.com) sebagai sumber data, menyatakan ArabQu aplikasi independen, dan menyebut font Amiri Quran (SIL OFL). Karena font mushaf Quran Foundation tidak dipakai lagi, tidak ada font Quran Foundation/KFGQPC yang perlu dikredit. Syarat Quran Foundation untuk data (akun developer, aturan 7 hari, kebijakan privasi) tetap berlaku.
+Bagian **Tentang** di tab Profil mencantumkan Quran Foundation (Quran.com) sebagai sumber data, menyatakan ArabQu aplikasi independen, dan menyebut font yang sedang aktif (mushaf Madinah/King Fahd Complex lewat Quran Foundation, atau Amiri Quran). Syarat Quran Foundation untuk font mushaf: akun Developer Console aktif dan kredit kepada mereka. Status lisensi font aslinya (KFGQPC) untuk produk berbayar masih menunggu jawaban Quran Foundation; selama menunggu, `ARAB_FONT = 'qcf'`. Jika jawabannya tidak mengizinkan, ubah ke `'amiri'` di `js/settings.js` (dan naikkan versi `sw.js`).

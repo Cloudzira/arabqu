@@ -16,7 +16,7 @@
  */
 
 // Nama/versi cache. Ganti angkanya setiap rilis.
-const V = 'arabqu-v1.1',
+const V = 'arabqu-v1.2',
   // Daftar file yang disimpan saat pertama kali dipasang (agar bisa offline).
   SHELL = [
     './',
@@ -99,8 +99,8 @@ self.addEventListener('fetch', (e) => {
     );
     return;
   }
-  // Font Google (termasuk Amiri Quran): pakai salinan cache jika ada, kalau belum ada ambil lalu simpan.
-  if (/fonts\.(googleapis|gstatic)\.com/.test(u.hostname)) {
+  // Font Google (termasuk Amiri Quran) dan font mushaf: pakai salinan cache jika ada, kalau belum ada ambil lalu simpan.
+  if (/fonts\.(googleapis|gstatic)\.com|verses\.quran\.(com|foundation)/.test(u.hostname)) {
     e.respondWith(
       caches.match(r).then(
         (hit) =>

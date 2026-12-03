@@ -76,4 +76,5 @@ function show(h, t, k) {
   $('dt').style.display = t === 'Beranda' ? '' : 'none'; /* tanggal hanya tampil di tab Beranda */
   setNav(k);
   scrollTo(0, 0);
+  hydrate();
 }

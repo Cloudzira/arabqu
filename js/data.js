@@ -32,13 +32,14 @@ async function getJ(path, params) {
 // Mengunduh seluruh kata dari 114 surah, menghitung kemunculan & arti terbanyak, lalu mengurutkannya.
 async function build(prog) {
   const M = new Map(),
-    cs = range(1, 115);
+    cs = range(1, 115),
+    QCF = ARAB_FONT === 'qcf'; // true: ikut mengambil kode glyph & nomor halaman mushaf
   let n = 0;
   async function chap(c) {
     for (let p = 1; p; ) {
       const j = await getJ(
         `verses/by_chapter/${c}`,
-        `language=id&words=true&word_fields=text_uthmani&per_page=50&page=${p}`,
+        `language=id&words=true&word_fields=${QCF ? 'text_uthmani,code_v2,v2_page,page_number' : 'text_uthmani'}&per_page=50&page=${p}`,
       );
       j.verses.forEach((v) =>
         v.words.forEach((w) => {
@@ -48,8 +49,12 @@ async function build(prog) {
           const m = ((w.translation && w.translation.text) || '').trim();
           let e = M.get(a);
           if (!e) {
-            e = { n: 0, t: new Map() };
+            e = { n: 0, t: new Map(), c: '', p: 0 };
             M.set(a, e);
+          }
+          if (QCF && !e.c && w.code_v2) {
+            e.c = w.code_v2;
+            e.p = w.v2_page || w.page_number || 0;
           }
           e.n++;
           e.t.set(m, (e.t.get(m) || 0) + 1);
@@ -67,7 +72,7 @@ async function build(prog) {
   const out = [];
   M.forEach((e, a) => {
     const m = [...e.t].filter((x) => x[0]).sort((x, y) => y[1] - x[1])[0];
-    if (m) out.push([a, m[0], e.n]);
+    if (m) out.push(QCF ? [a, m[0], e.n, e.c, e.p] : [a, m[0], e.n]);
   });
   return out.sort((x, y) => y[2] - x[2] || x[0].length - y[0].length || (x[0] < y[0] ? -1 : 1));
 }

@@ -48,7 +48,7 @@ karena file di bawah memakai fungsi/variabel dari file di atasnya.
 | `theme.js` | Ganti tema terang / gelap / anak |
 | `hijri.js` | Hitung tanggal Hijriyah |
 | `navigation.js` | Menu, pindah tab, fungsi `show()` |
-| `arab.js` | Huruf Arab: font Amiri Quran, fungsi `A(r)` |
+| `arab.js` | Huruf Arab, dua mode sesuai `ARAB_FONT` di `settings.js`: mushaf Madinah (font QCF v4) atau Amiri Quran. Fungsi `A(r)` |
 | `premium.js` | Edisi gratis vs premium (kode akses) |
 | `levels.js` | Level dan pelajaran |
 | `data.js` | Mengunduh data kata lewat perantara `/api/quran`, menyimpannya, dan aturan simpan 7 hari |
@@ -81,6 +81,7 @@ karena file di bawah memakai fungsi/variabel dari file di atasnya.
 | Menambah ayat/hadits motivasi | Tambah satu baris di `MQ` pada `js/motivation-data.js` |
 | Mengubah warna tema | Edit variabel warna di bagian 1, 2, atau 15 pada `css/style.css` |
 | Mengubah batas level | Edit `LC` di `js/settings.js` |
+| Mengganti font Arab (mushaf ↔ Amiri Quran) | Ubah `ARAB_FONT` menjadi `'qcf'` atau `'amiri'` di `js/settings.js`, lalu naikkan versi `sw.js` |
 | Mematikan cadangan API lama setelah perantara jalan | Ubah `LEGACY_OK` menjadi `false` di `js/settings.js` |
 | Mengubah tampilan sertifikat | Edit `js/certificate.js` (komentar menjelaskan tiap bagian) |
 | Menambah lencana | Tambah satu objek di `BD` pada `js/rewards.js` |
@@ -112,6 +113,7 @@ Data kata dan arti per kata berasal dari API Quran Foundation (Quran.com). Syara
 - Data kata disimpan di perangkat **maksimal 7 hari**, lalu diperbarui otomatis saat online (`MAX_AGE` di `js/settings.js`, logikanya di `boot()` pada `js/main.js`). Progres belajar tidak ikut terhapus.
 - **Jangan** menaruh berkas data kata (mis. `kata-quran.json`) di repo atau hosting; itu dianggap membagikan ulang data.
 - Service worker sengaja tidak menyimpan jawaban `/api/` di cache.
+- Font mushaf (QCF) hanya boleh dipakai dengan akun Developer Console aktif + kredit Quran Foundation, dan status lisensi font aslinya (KFGQPC) untuk produk berbayar masih menunggu jawaban Quran Foundation. Sementara `ARAB_FONT = 'qcf'`; jika tidak diizinkan, ubah ke `'amiri'`.
 - Quran Foundation harus dikredit (sudah ada di Profil > Tentang), dan wajib ada Kebijakan Privasi & Syarat (`privacy.html`, `terms.html`).
 
 Langkah pemasangan lengkap: lihat `PANDUAN-QURAN-API.md`.

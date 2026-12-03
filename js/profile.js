@@ -28,6 +28,7 @@ function reset(b) {
     lc: {},
     bd: {},
     ho: S.ho || 0,
+    mf: S.mf,
   };
   save();
   rc = 0;
@@ -71,6 +72,7 @@ function profil() {
   show(
     `<div class="sec" style="margin-top:0"><h3 class="sh">Nama panggilan</h3>
   <div class="nm"><input id="nm" value="${(S.name || '').replace(/"/g, '&quot;')}" placeholder="Namamu" maxlength="20" aria-label="Namamu"><button class="btn" onclick="setName($('nm').value)">Simpan</button></div></div>
+  ${oldBanner()}
   <div class="sec"><h3 class="sh">Edisi aplikasi</h3>
   ${PRO ? '<p class="fb good"><b>ArabQu Premium aktif.</b> Semua level dan kamus lengkap terbuka di perangkat ini.</p>' : wall('Kamu memakai versi gratis (Level 1)')}</div>
   <div class="sec"><h3 class="sh">Tampilan</h3>
@@ -84,7 +86,12 @@ function profil() {
         `<button class="btn ${th === t[0] ? '' : 'ghost'}" onclick="setTheme('${t[0]}')">${t[1]}</button>`,
     )
     .join('')}</div>
-  </div>
+  ${
+    SHOW_MF
+      ? `<div class="thm" style="grid-template-columns:1fr 1fr"><button class="btn ${S.mf === 0 ? 'ghost' : ''}" onclick="mfSet(1)">Mushaf Madinah</button><button class="btn ${S.mf === 0 ? '' : 'ghost'}" onclick="mfSet(0)">Teks biasa</button></div>
+  <p class="mut">Mushaf Madinah memakai font QCF v4 per halaman mushaf. Butuh internet saat pertama kali memuat, lalu tersimpan untuk dipakai offline.</p>`
+      : ''
+  }</div>
   <div class="sec"><h3 class="sh">Tanggal Hijriyah</h3>
   <p style="margin:0 0 8px">Hari ini: <b>${hijri()}</b></p>
   <div class="thm" style="grid-template-columns:1fr 1fr"><button class="btn ghost" onclick="hoSet(-1)">− 1 hari</button><button class="btn ghost" onclick="hoSet(1)">+ 1 hari</button></div>
@@ -94,7 +101,7 @@ function profil() {
   <button class="btn b ghost" onclick="share()">Bagikan ArabQu</button>
   <button class="btn b ghost" onclick="reset(this)">Reset progres</button></div>
   <div class="sec"><h3 class="sh">Tentang</h3>
-  <p class="mut">ArabQu membantu mengenal seluruh kata dalam Al-Qur’an, dimulai dari yang paling sering muncul. Teks Al-Qur’an (tidak diubah) dan terjemah per kata bersumber dari API Quran Foundation (Quran.com). Arti per kata bukan tafsir, jadi untuk makna ayat rujuklah guru atau kitab tafsir. Huruf Arab memakai font Amiri Quran (SIL Open Font License). ArabQu adalah aplikasi independen, bukan produk resmi Quran Foundation. Progres tersimpan di perangkat ini; data kata disimpan paling lama 7 hari lalu diperbarui otomatis saat online.</p>
+  <p class="mut">ArabQu membantu mengenal seluruh kata dalam Al-Qur’an, dimulai dari yang paling sering muncul. Teks Al-Qur’an (tidak diubah) dan terjemah per kata bersumber dari API Quran Foundation (Quran.com). Arti per kata bukan tafsir, jadi untuk makna ayat rujuklah guru atau kitab tafsir. ${ARAB_FONT === 'qcf' ? 'Huruf mushaf Madinah (QCF v4) berasal dari King Fahd Glorious Quran Printing Complex dan dimuat lewat Quran Foundation.' : 'Huruf Arab memakai font Amiri Quran (SIL Open Font License).'} ArabQu adalah aplikasi independen, bukan produk resmi Quran Foundation. Progres tersimpan di perangkat ini; data kata disimpan paling lama 7 hari lalu diperbarui otomatis saat online.</p>
   <p class="mut"><a href="privacy.html">Kebijakan Privasi</a> · <a href="terms.html">Syarat Penggunaan</a></p></div>${FOOT}`,
     'Profil',
     'profil',

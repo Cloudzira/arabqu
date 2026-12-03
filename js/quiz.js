@@ -95,6 +95,7 @@ function ans(id) {
   say(q.r);
   $('fb').innerHTML =
     `<div class="fb ${ok ? 'good' : 'no'}"><b>${ok ? 'Benar!' : 'Belum tepat, kata ini akan muncul lagi.'}</b><br><span class="ar mid">${A(q.r)}</span> ${w[1]}<br><small>muncul ${w[2]} kali di Al-Qur’an</small></div><button class="btn b" onclick="ask()">Lanjut</button>`;
+  hydrate();
 }
 
 // Layar hasil kuis: bintang, XP, level/lencana baru, dan kata yang perlu diulang.

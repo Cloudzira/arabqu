@@ -20,6 +20,14 @@ const DATA_KEY = 'arabqu-kata-v1',
   MAX_AGE = 7 * 864e5, // batas simpan: 7 hari (dalam milidetik)
   GRACE = 2 * 864e5; // toleransi 2 hari jika pembaruan otomatis gagal
 
+// Font huruf Arab. 'qcf' = huruf mushaf Madinah (font QCF v4 dari Quran Foundation), 'amiri' = Amiri Quran (font Google, lisensi OFL).
+// SEMENTARA 'qcf' sambil menunggu jawaban Quran Foundation soal izin. Jika tidak diizinkan, ubah menjadi 'amiri'
+// (naikkan juga versi di sw.js). Data kata yang sudah tersimpan tetap bisa dipakai.
+const ARAB_FONT = 'qcf';
+
+// Tampilkan pilihan "Mushaf Madinah / Teks biasa" di tab Profil? false = disembunyikan, huruf mengikuti ARAB_FONT.
+const SHOW_MF = false;
+
 // Batas peringkat kata untuk tiap level. Contoh: Level 1 = kata ke-1 sampai 60.
 const LC = [0, 60, 200, 500, 1000, 2000, 3500, 5500, 8000, 11000, 1e9]; // batas peringkat kata per level
 
