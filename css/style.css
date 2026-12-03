@@ -9,7 +9,7 @@
  * 5. BERANDA: kartu sambutan, tombol, kartu statistik
  * 6. LEVEL, BILAH KEMAJUAN, DAFTAR BARIS
  * 7. KUIS: soal, pilihan jawaban, umpan balik, bintang
- * 8. HURUF ARAB (font mushaf & cadangan)
+ * 8. HURUF ARAB (font Amiri Quran)
  * 9. FOOTER & PESAN SINGKAT (toast)
  * 10. SPLASH SCREEN (layar pembuka)
  * 11. PROFIL: pilihan tema, kotak premium
@@ -613,7 +613,7 @@ small {
 .ar,
 
 /* ============================================================
-   8. HURUF ARAB (font mushaf & cadangan)
+   8. HURUF ARAB (font Amiri Quran)
    ============================================================ */
 .aw {
   color: var(--ink);
@@ -733,7 +733,7 @@ footer a {
   color: #4a2a10;
 }
 
-/* --- Mushaf Madinah (QCF v4), suara, hadiah --- */
+/* --- Navigasi, suara, hadiah --- */
 .nv svg.i {
   width: 23px;
   height: 23px;
@@ -743,22 +743,6 @@ footer a {
 }
 .nv.on {
   border-radius: 24px;
-}
-.aw[data-r] {
-  transition: opacity 0.15s;
-}
-.aw[data-r]:not(.rdy) {
-  opacity: 0;
-  animation: awshow 0s 3s forwards;
-}
-@keyframes awshow {
-  to {
-    opacity: 1;
-  }
-} /* cadangan: tampil sendiri setelah 3 dtk */
-.aw.mq {
-  font-variant-ligatures: none;
-  font-feature-settings: normal;
 }
 html.nosnd .spk {
   display: none !important;

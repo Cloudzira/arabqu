@@ -4,7 +4,7 @@
  *
  * Glosarium nama singkat yang sering muncul di seluruh kode:
  *   W   = daftar SEMUA kata Al-Qur'an. Tiap kata berupa array:
- *         [teks Arab, arti, jumlah kemunculan, kode glyph mushaf, nomor halaman mushaf]
+ *         [teks Arab, arti, jumlah kemunculan]
  *         Urutannya dari kata yang paling sering muncul.
  *   LV  = daftar level. Tiap level: {i: nomor urut, s: indeks kata awal, e: indeks kata akhir,
  *         n: jumlah pelajaran}
@@ -22,7 +22,6 @@
  *           lc     : tanggal selesai tiap level -> { nomorLevel: tanggal }
  *           bd     : tanggal tiap lencana diraih -> { idLencana: tanggal }
  *           ho     : koreksi tanggal Hijriyah (-2 sampai +2 hari)
- *           mf     : 1 = huruf mushaf Madinah, 0 = teks biasa
  *           lq     : persen benar pada kuis terakhir (untuk motivasi)
  */
 
@@ -37,16 +36,12 @@ let W = [],
   DP = null; // W = kata: [arab, arti, jumlah muncul], urut dari tersering
 
 // Data progres pengguna (lihat glosarium di atas). Nilai awal ditimpa data tersimpan.
-let S = { xp: 0, streak: 0, last: '', done: {}, name: '', bs: 0, lc: {}, bd: {}, ho: 0, mf: 1 };
+let S = { xp: 0, streak: 0, last: '', done: {}, name: '', bs: 0, lc: {}, bd: {}, ho: 0 };
 
 // Membaca progres tersimpan dari localStorage.
 try {
   S = Object.assign(S, JSON.parse(localStorage.getItem('arabqu2')));
 } catch (e) {}
-
-// Pilihan huruf mushaf disembunyikan, jadi selalu pakai Mushaf Madinah.
-if (!SHOW_MF)
-  S.mf = 1; /* pilihan disembunyikan: selalu Mushaf Madinah (otomatis kembali ke teks biasa jika font gagal dimuat) */
 
 // Menyimpan progres (S) ke localStorage. Panggil setiap kali S berubah.
 const save = () => {

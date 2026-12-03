@@ -17,12 +17,26 @@ async function boot() {
     } catch (e) {
       W = [];
     }
-    if (!W.length) {
-      try {
-        const r = await fetch(DATA_FILE);
-        if (r.ok) W = await r.json();
-      } catch (e) {
-        W = [];
+    // Aturan 7 hari: cek umur data kata. (Progres belajar di 'arabqu2' tidak pernah ikut terhapus.)
+    let stale = '';
+    if (Array.isArray(W) && W.length) {
+      let ts = +localStorage.getItem(TS_KEY) || 0;
+      if (!ts) {
+        // Data lama tanpa cap waktu: hitungan 7 hari dimulai dari sekarang (sekali saja).
+        ts = Date.now();
+        try {
+          localStorage.setItem(TS_KEY, String(ts));
+        } catch (e) {}
+      }
+      const age = Date.now() - ts;
+      if (age > MAX_AGE && (!navigator.onLine || age > MAX_AGE + GRACE)) {
+        // Sudah lewat batas dan tidak bisa diperbarui: hapus data kata, minta unduh ulang.
+        purgeData();
+        stale =
+          'Data kata sudah lebih dari 7 hari dan perlu diperbarui. Sambungkan internet lalu tekan tombol di bawah. Progres belajarmu tetap aman.';
+      } else if (age > MAX_AGE) {
+        // Masih online: tetap dipakai dulu, perbarui diam-diam di latar belakang.
+        setTimeout(refreshData, 4000);
       }
     }
     if (Array.isArray(W) && W.length) {
@@ -34,7 +48,7 @@ async function boot() {
       }
     } else {
       W = [];
-      setup();
+      setup(stale);
     }
   } finally {
     setTimeout(() => {

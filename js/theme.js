@@ -20,7 +20,6 @@ function setTheme(t) {
     localStorage.setItem('arabqu-theme', t);
   } catch (e) {}
   metaTheme();
-  palCss();
   greet();
   if (V === 'profil') profil();
   else if (W.length && document.querySelector('#c .hero')) home();

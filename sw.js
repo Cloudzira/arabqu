@@ -16,11 +16,13 @@
  */
 
 // Nama/versi cache. Ganti angkanya setiap rilis.
-const V = 'arabqu-v1.0',
+const V = 'arabqu-v1.1',
   // Daftar file yang disimpan saat pertama kali dipasang (agar bisa offline).
   SHELL = [
     './',
     'index.html',
+    'privacy.html',
+    'terms.html',
     'manifest.json',
     'config.js',
     'css/style.css',
@@ -31,7 +33,7 @@ const V = 'arabqu-v1.0',
     'js/theme.js',
     'js/hijri.js',
     'js/navigation.js',
-    'js/mushaf.js',
+    'js/arab.js',
     'js/premium.js',
     'js/levels.js',
     'js/data.js',
@@ -72,8 +74,9 @@ self.addEventListener('fetch', (e) => {
   const r = e.request;
   if (r.method !== 'GET') return;
   const u = new URL(r.url);
-  // Data kata dari API Quran.com tidak di-cache di sini (sudah disimpan aplikasi di localStorage).
-  if (u.hostname === 'api.quran.com') return;
+  // Data Al-Qur'an (perantara /api/ dan API lama) TIDAK boleh ikut tersimpan di cache service worker
+  // (aturan Quran Foundation: data maksimal 7 hari; penyimpanannya diatur aplikasi di localStorage).
+  if (u.hostname === 'api.quran.com' || u.pathname.startsWith('/api/')) return;
   // File milik aplikasi sendiri: ambil dari internet dulu, simpan salinannya; jika offline pakai salinan.
   if (u.origin === location.origin) {
     const key = new Request(u.origin + u.pathname);
@@ -96,8 +99,8 @@ self.addEventListener('fetch', (e) => {
     );
     return;
   }
-  // Font Google dan font mushaf: pakai salinan cache jika ada, kalau belum ada ambil lalu simpan.
-  if (/fonts\.(googleapis|gstatic)\.com|verses\.quran\.(com|foundation)/.test(u.hostname)) {
+  // Font Google (termasuk Amiri Quran): pakai salinan cache jika ada, kalau belum ada ambil lalu simpan.
+  if (/fonts\.(googleapis|gstatic)\.com/.test(u.hostname)) {
     e.respondWith(
       caches.match(r).then(
         (hit) =>

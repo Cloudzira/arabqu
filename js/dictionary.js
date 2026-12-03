@@ -23,7 +23,6 @@ function res(v) {
       : '<p class="mut">Kata teramai di Al-Qur’an. Ketik di kolom cari untuk mencari kata Arab atau artinya.</p>') +
     idx.map(row).join('') +
     mini();
-  hydrate();
 }
 
 // Layar Kamus.

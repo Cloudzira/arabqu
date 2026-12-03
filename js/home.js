@@ -42,7 +42,7 @@ function home() {
   const card = (c, col, ico, lab, val, sub) =>
     `<div class="sc" style="background:var(--${c})"><div class="t"><span class="ic" style="background:${col}">${ic(ico)}</span><span class="ln" style="background:${col}"></span></div><small>${lab}</small><b>${val}</b><em>${sub}</em></div>`;
   show(
-    `${oldBanner()}<div class="hero"><div>
+    `<div class="hero"><div>
     <h2>${KID() ? 'Halo, ' + (S.name || 'Sahabat Cilik') + '! 🌟' : 'Assalamu’alaikum, ' + (S.name || 'Sahabat') + '!'}</h2>
     <p>Ada <b>${W.length.toLocaleString('id-ID')}</b> kata Al-Qur’an menunggumu. Kamu sudah mengenal <b>${kw}</b> kata, sekitar <b>${pct}%</b> teksnya. Satu pelajaran kecil hari ini cukup berarti.</p>
     ${S.name ? '' : `<p class="mut"><a href="#" onclick="profil();return false"><b>Isi namamu di Profil</b></a> agar tercetak di sertifikat.</p>`}

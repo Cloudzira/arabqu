@@ -23,6 +23,10 @@ arabqu-main/
 ├── index.html          Kerangka halaman (HTML). Hanya struktur, tanpa logika.
 ├── config.js           PENGATURAN EDISI: kode premium (hash) dan tautan beli. Sering diedit.
 ├── manifest.json       Data aplikasi untuk dipasang di HP (nama, ikon, warna).
+├── privacy.html        Kebijakan Privasi (isi email & alamat pos sebelum rilis).
+├── terms.html          Syarat Penggunaan.
+├── PANDUAN-QURAN-API.md  Cara memasang API Quran Foundation (Cloudflare).
+├── functions/api/quran.js  Perantara ke API Quran Foundation (berjalan di Cloudflare Pages, alamat /api/quran).
 ├── sw.js               Service worker: membuat aplikasi bisa offline + popup pembaruan.
 ├── css/
 │   └── style.css       Seluruh gaya tampilan, dibagi menjadi bagian bernomor (lihat daftar isi di atas file).
@@ -44,10 +48,10 @@ karena file di bawah memakai fungsi/variabel dari file di atasnya.
 | `theme.js` | Ganti tema terang / gelap / anak |
 | `hijri.js` | Hitung tanggal Hijriyah |
 | `navigation.js` | Menu, pindah tab, fungsi `show()` |
-| `mushaf.js` | Huruf mushaf Madinah (font QCF v4) |
+| `arab.js` | Huruf Arab: font Amiri Quran, fungsi `A(r)` |
 | `premium.js` | Edisi gratis vs premium (kode akses) |
 | `levels.js` | Level dan pelajaran |
-| `data.js` | Mengunduh dan menyimpan data kata |
+| `data.js` | Mengunduh data kata lewat perantara `/api/quran`, menyimpannya, dan aturan simpan 7 hari |
 | `home.js` | Layar Beranda, daftar pelajaran, layar belajar |
 | `dictionary.js` | Layar Kamus |
 | `profile.js` | Layar Profil / pengaturan |
@@ -77,14 +81,15 @@ karena file di bawah memakai fungsi/variabel dari file di atasnya.
 | Menambah ayat/hadits motivasi | Tambah satu baris di `MQ` pada `js/motivation-data.js` |
 | Mengubah warna tema | Edit variabel warna di bagian 1, 2, atau 15 pada `css/style.css` |
 | Mengubah batas level | Edit `LC` di `js/settings.js` |
+| Mematikan cadangan API lama setelah perantara jalan | Ubah `LEGACY_OK` menjadi `false` di `js/settings.js` |
 | Mengubah tampilan sertifikat | Edit `js/certificate.js` (komentar menjelaskan tiap bagian) |
 | Menambah lencana | Tambah satu objek di `BD` pada `js/rewards.js` |
 
 ## Setiap kali rilis versi baru
 
-1. Naikkan angka versi cache di `sw.js` (`arabqu-v11` → `arabqu-v12`).
+1. Naikkan angka versi cache di `sw.js` (`arabqu-v1.1` → `arabqu-v1.2`).
    Tanpa ini, pengguna lama tidak melihat popup "Pembaruan tersedia".
-2. Jika menambah file JS/CSS baru: daftarkan di `index.html` **dan** di daftar `SHELL` pada `sw.js`.
+2. Jika menambah file JS/CSS/HTML baru: daftarkan di `index.html` (untuk JS/CSS) **dan** di daftar `SHELL` pada `sw.js`.
 3. Unggah semua file ke hosting (mis. Cloudflare Pages).
 
 ## Gaya penulisan kode
@@ -97,3 +102,16 @@ karena file di bawah memakai fungsi/variabel dari file di atasnya.
 - Data pengguna disimpan di `localStorage` dengan kunci `arabqu2` (progres), `arabqu-theme`
   (tema), `arabqu-pro` (hash kode premium), dan `arabqu-kata-v1` (data kata).
   **Jangan mengganti nama kunci ini**, atau progres pengguna lama akan hilang.
+  Ada juga `arabqu-kata-ts` (cap waktu unduh data kata, untuk aturan simpan 7 hari).
+
+## Data Al-Qur'an dan perizinan (PENTING)
+
+Data kata dan arti per kata berasal dari API Quran Foundation (Quran.com). Syaratnya yang berlaku untuk ArabQu:
+
+- Kunci API (Client Secret) hanya boleh ada di pengaturan Cloudflare, **tidak** di kode. Aplikasi memanggil `/api/quran`; `functions/api/quran.js` yang membawa kuncinya.
+- Data kata disimpan di perangkat **maksimal 7 hari**, lalu diperbarui otomatis saat online (`MAX_AGE` di `js/settings.js`, logikanya di `boot()` pada `js/main.js`). Progres belajar tidak ikut terhapus.
+- **Jangan** menaruh berkas data kata (mis. `kata-quran.json`) di repo atau hosting; itu dianggap membagikan ulang data.
+- Service worker sengaja tidak menyimpan jawaban `/api/` di cache.
+- Quran Foundation harus dikredit (sudah ada di Profil > Tentang), dan wajib ada Kebijakan Privasi & Syarat (`privacy.html`, `terms.html`).
+
+Langkah pemasangan lengkap: lihat `PANDUAN-QURAN-API.md`.

@@ -7,10 +7,18 @@
  * di folder utama, bukan di sini.
  */
 
-// Alamat API Quran.com dan nama berkas/kunci tempat data kata disimpan.
-const API = 'https://api.quran.com/api/v4',
-  DATA_FILE = 'kata-quran.json',
-  DATA_KEY = 'arabqu-kata-v1';
+// Alamat perantara milik sendiri ke API Quran Foundation (lihat functions/api/quran.js dan PANDUAN-QURAN-API.md).
+const API = '/api/quran';
+
+// Cadangan sementara ke API lama jika perantara belum dipasang. Setelah /api/quran berjalan, ubah LEGACY_OK menjadi false.
+const LEGACY = 'https://api.quran.com/api/v4',
+  LEGACY_OK = true;
+
+// Kunci penyimpanan data kata beserta cap waktunya. Aturan Quran Foundation: data tidak boleh disimpan lebih dari 7 hari tanpa diperbarui.
+const DATA_KEY = 'arabqu-kata-v1',
+  TS_KEY = 'arabqu-kata-ts',
+  MAX_AGE = 7 * 864e5, // batas simpan: 7 hari (dalam milidetik)
+  GRACE = 2 * 864e5; // toleransi 2 hari jika pembaruan otomatis gagal
 
 // Batas peringkat kata untuk tiap level. Contoh: Level 1 = kata ke-1 sampai 60.
 const LC = [0, 60, 200, 500, 1000, 2000, 3500, 5500, 8000, 11000, 1e9]; // batas peringkat kata per level
@@ -31,11 +39,6 @@ const NM = [
 
 // Jumlah pilihan jawaban di kuis untuk tiap level (makin tinggi, makin banyak).
 const NO = [3, 4, 4, 4, 5, 5, 5, 6, 6, 6]; // jumlah pilihan jawaban per level
-
-// Mode pengelola: aktif jika alamat web memakai ?admin (menampilkan tombol unduh data).
-const admin = location.search.includes('admin');
-
-const SHOW_MF = false; /* ubah ke true jika ingin menampilkan lagi pilihan "Mushaf Madinah / Teks biasa" di tab Profil */
 
 // Bentuk logo ArabQu (path SVG) diambil dari index.html, dipakai lagi saat menggambar sertifikat.
 const LOGO_D = document
