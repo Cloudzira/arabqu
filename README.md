@@ -23,7 +23,7 @@ arabqu-main/
 ├── index.html          Kerangka halaman (HTML). Hanya struktur, tanpa logika.
 ├── config.js           PENGATURAN EDISI: kode premium (hash) dan tautan beli. Sering diedit.
 ├── manifest.json       Data aplikasi untuk dipasang di HP (nama, ikon, warna).
-├── privacy.html        Kebijakan Privasi (isi email & alamat pos sebelum rilis).
+├── privacy.html        Kebijakan Privasi (kontak: selfdevspace@gmail.com).
 ├── terms.html          Syarat Penggunaan.
 ├── PANDUAN-QURAN-API.md  Cara memasang API Quran Foundation (Cloudflare).
 ├── functions/api/quran.js  Perantara ke API Quran Foundation (berjalan di Cloudflare Pages, alamat /api/quran).

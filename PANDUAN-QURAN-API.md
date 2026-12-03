@@ -18,8 +18,8 @@ Untuk pemula. Ikuti urut dari atas. Kira-kira 30-45 menit, di luar waktu menungg
 index.html, config.js, manifest.json, sw.js, css/, js/   aplikasi (struktur modul milik kamu)
 js/arab.js              huruf Arab dua mode (mushaf QCF / Amiri Quran), menggantikan js/mushaf.js
 js/data.js, js/main.js, js/settings.js   unduh data lewat /api/quran + aturan 7 hari
-privacy.html            Kebijakan Privasi   <- ISI email dan alamat pos
-terms.html              Syarat Penggunaan   <- ISI email
+privacy.html            Kebijakan Privasi   (kontak: email saja)
+terms.html              Syarat Penggunaan   (kontak: email saja)
 functions/api/quran.js  perantara untuk Cloudflare Pages (jadi alamat /api/quran)
 PANDUAN-QURAN-API.md, README.md
 ```
@@ -81,10 +81,7 @@ Catatan: lingkungan **prelive hanya berisi surah 1 dan 2**. Tombol "Mulai siapka
 
 ## Langkah 6. Lengkapi Kebijakan Privasi dan Syarat
 
-Buka `privacy.html` dan `terms.html`, cari tulisan berlatar kuning `[ISI: ...]`, ganti dengan:
-
-- **Email** aktif yang kamu cek rutin. Quran Foundation mensyaratkan email privasi yang valid, dan kebijakan menjanjikan jawaban dalam **30 hari**.
-- **Alamat pos** (juga disyaratkan panduan privasi Quran Foundation).
+Email kontak sudah terisi (`selfdevspace@gmail.com`) di `privacy.html` dan `terms.html`. Pastikan email itu aktif dan kamu cek rutin. Quran Foundation mensyaratkan email privasi yang valid, dan kebijakan menjanjikan jawaban dalam **30 hari**.
 
 Periksa juga:
 - Bagian hosting sudah menyebut **Cloudflare**.
